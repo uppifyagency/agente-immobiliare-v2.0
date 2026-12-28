@@ -396,12 +396,16 @@ def installa_avvio(a: agenzia.Agenzia, piattaforma: str = sys.platform, etichett
     if piattaforma == "win32":
         from . import bot_windows
         prima = avvio_installato(piattaforma)
-        bot_windows.prepara_token(segreti.leggi(NOME_SEGRETO))
-        r = _esegui(["powershell.exe", "-NoProfile", "-Command", comando_attivita(a)])
-        if r.returncode != 0:
+        try:
+            bot_windows.prepara_token(segreti.leggi(NOME_SEGRETO))
+            bot_windows.prepara_pit()
+            r = _esegui(["powershell.exe", "-NoProfile", "-Command", comando_attivita(a)])
+            if r.returncode != 0:
+                raise ErroreBot(f"Register-ScheduledTask non riuscito: {(r.stderr or r.stdout).strip()}")
+        except (OSError, ErroreBot):
             if not prima:
-                bot_windows.file_servizio().unlink(missing_ok=True)
-            raise ErroreBot(f"Register-ScheduledTask non riuscito: {(r.stderr or r.stdout).strip()}")
+                bot_windows.togli_copie()
+            raise
         return f"attività {ATTIVITA} " + ("aggiornata" if prima else "registrata: parte entro 5 minuti")
     raise ErroreBot("l'avvio automatico c'è solo su macOS (LaunchAgent) e Windows (Utilità di pianificazione)")
 
@@ -414,7 +418,7 @@ def togli_avvio(piattaforma: str = sys.platform, etichetta: str = ETICHETTA, car
         from . import bot_windows
         _esegui(["schtasks", "/end", "/tn", ATTIVITA])
         _esegui(["schtasks", "/delete", "/tn", ATTIVITA, "/f"])
-        bot_windows.file_servizio().unlink(missing_ok=True)
+        bot_windows.togli_copie()
 
 
 # --- prerequisiti: Claude, Bun, plugin Telegram, cartella accettata ---
@@ -570,6 +574,12 @@ def stato(a: agenzia.Agenzia, piattaforma: str = sys.platform) -> list[tuple[str
     voci.append(("Bot: avvio automatico", acceso,
                  (f"LaunchAgent {ETICHETTA}" if piattaforma == "darwin" else f"attività {ATTIVITA}")
                  + (" installato" if acceso else " non installato"), "" if acceso else rifai))
+    if acceso and piattaforma == "win32":
+        from .bot_windows import pit_pronto
+        letto = pit_pronto()
+        voci.append(("Bot: accesso a Delera", letto, "il bot legge il PIT anche senza desktop" if letto else
+                     "la copia del PIT per il bot manca o è di un PIT precedente",
+                     "" if letto else "rilancia la configurazione guidata e rispondi sì all'avvio automatico del bot"))
     pronto, dettaglio, cosa = login_claude()
     voci.append(("Bot: login di Claude", pronto, dettaglio, cosa))
     return voci

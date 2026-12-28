@@ -19,6 +19,7 @@ sys.path[:0] = [str(RADICE), str(RADICE / "plugin")]
 IMMAGINE = "mcr.microsoft.com/windows/servercore:ltsc2022"
 NOME, UTENTE = "prova-riavvio", "utente-prova"
 LAVORO = Path("C:/prova")
+CRM, TAVOLARE = "CRM Delera", "token Tavolare, cifrato per l'utente"
 ESITO, FATTO = LAVORO / "esito.json", LAVORO / "fatto.json"
 
 
@@ -57,6 +58,27 @@ def persona() -> None:
     scrivi(FATTO, {"installazione": prova(installa)})
 
 
+def cambia() -> None:
+    """Un PIT nuovo, che il Delera finto rifiuta: se dal bot arriva un 401, ha usato quello nuovo. Tiene da parte la copia vecchia."""
+    from motore.portali import segreti
+    (LAVORO / "vecchia.bin").write_bytes(segreti.copia(segreti.PIT).read_bytes())
+    scrivi(FATTO, {"PIT nuovo": prova(lambda: segreti.salva(segreti.PIT, "altro-finto") or "salvato")})
+
+
+def rimetti() -> None:
+    from motore.portali import segreti
+    scrivi(FATTO, {"copia vecchia": prova(
+        lambda: segreti.copia(segreti.PIT).write_bytes((LAVORO / "vecchia.bin").read_bytes()) and "rimessa al posto della nuova")})
+
+
+def togli() -> None:
+    from motore import bot
+    from motore.portali import segreti
+    bot.togli_avvio()
+    scrivi(FATTO, {"attività": "resta" if bot.avvio_installato() else "tolta",
+                   "copie dei segreti": "restano" if any(segreti.copia(n).exists() for n in segreti.COPIE) else "tolte"})
+
+
 def dal_bot() -> None:
     """Quello che vede il bot: ogni segreto, e una lettura dal CRM."""
     from motore import agenzia, bot_windows, delera
@@ -67,8 +89,8 @@ def dal_bot() -> None:
     letto = lambda valore: "letto" if valore else "vuoto"  # noqa: E731
     scrivi(ESITO, {
         "token Telegram, copia per il servizio": prova(lambda: letto(bot_windows.leggi_token())),
-        "token Tavolare, cifrato per l'utente": prova(lambda: letto(segreti.leggi("tavolare-token"))),
-        "CRM Delera": prova(lambda: delera.location(delera.Delera.da_configurazione())["nome"])})
+        TAVOLARE: prova(lambda: letto(segreti.leggi("tavolare-token"))),
+        CRM: prova(lambda: delera.location(delera.Delera.da_configurazione())["nome"])})
     server.shutdown()
 
 
@@ -105,6 +127,11 @@ def mostra(titolo: str, dati: dict | None) -> dict:
     return dati or {}
 
 
+def passo(nome: str, titolo: str) -> dict:
+    ps(f"Remove-Item {FATTO} -ErrorAction SilentlyContinue; Start-ScheduledTask {nome}")
+    return mostra(titolo, aspetta(FATTO, 60))
+
+
 def chiedi_al_bot(titolo: str) -> dict:
     ps(f"Remove-Item {ESITO} -ErrorAction SilentlyContinue; Start-ScheduledTask AgenteImmobiliare-BotTelegram")
     return mostra(titolo, aspetta(ESITO, 40))
@@ -122,23 +149,35 @@ Add-LocalGroupMember -SID S-1-5-32-544 -Member $u
 secedit /export /cfg C:\\diritti.inf /areas USER_RIGHTS | Out-Null
 (Get-Content C:\\diritti.inf) -replace '^(SeBatchLogonRight = .*)$', "`$1,*$($u.SID.Value)" | Set-Content C:\\diritti.inf -Encoding Unicode
 secedit /configure /db C:\\diritti.sdb /cfg C:\\diritti.inf /areas USER_RIGHTS | Out-Null
-$a = New-ScheduledTaskAction -Execute $env:P_PYTHON -Argument 'C:\\core\\strumenti\\prova_riavvio_windows.py persona'
-Register-ScheduledTask persona -Action $a -User utente-prova -Password $env:P_PASSWORD -RunLevel Highest | Out-Null
-Start-ScheduledTask persona
+foreach ($passo in 'persona', 'cambia', 'rimetti', 'togli') {
+  $a = New-ScheduledTaskAction -Execute $env:P_PYTHON -Argument "C:\\core\\strumenti\\prova_riavvio_windows.py $passo"
+  Register-ScheduledTask $passo -Action $a -User utente-prova -Password $env:P_PASSWORD -RunLevel Highest | Out-Null
+}
 """, "P_PASSWORD", "P_PYTHON", P_PASSWORD=secrets.token_urlsafe(24) + "aA1!", P_PYTHON=str(python / "python.exe"))
-        mostra("La persona configura il bot", aspetta(FATTO, 60))
+        passo("persona", "La persona configura il bot")
         chiedi_al_bot("Il bot, prima del riavvio")
         ps(f"Remove-Item {ESITO} -ErrorAction SilentlyContinue")
         docker("restart", "-t", "5", NOME)
-        da_solo = mostra("Dopo il riavvio, l'attività parte da sola?", aspetta(ESITO, 25))
-        dopo = da_solo or chiedi_al_bot("Dopo il riavvio, attività lanciata a mano")
-        ps(f"Remove-Item {FATTO}; Start-ScheduledTask persona")
-        aspetta(FATTO, 40)
-        chiedi_al_bot("Dopo che la persona è rientrata")
-        return 0 if dopo.get("CRM Delera") == "Agenzia di Prova" else 1
+        dopo = mostra("Dopo il riavvio l'attività parte da sola, e nessuno è entrato", aspetta(ESITO, 25))
+        dopo = dopo or chiedi_al_bot("Dopo il riavvio, attività lanciata a mano")
+        passo("cambia", "La persona cambia il PIT")
+        docker("restart", "-t", "5", NOME)
+        nuovo = chiedi_al_bot("Dopo un altro riavvio, con il PIT nuovo che Delera rifiuta")
+        passo("rimetti", "Torna la copia vecchia")
+        docker("restart", "-t", "5", NOME)
+        vecchia = chiedi_al_bot("Dopo un altro riavvio, con la copia vecchia")
+        tolto = passo("togli", "La persona toglie il bot")
+        attesi = {
+            "Delera risponde dopo il riavvio": dopo.get(CRM) == "Agenzia di Prova",
+            "il PIT nuovo vale subito": "401" in nuovo.get(CRM, ""),
+            "la copia vecchia non si usa": "PIT precedente" in vecchia.get(CRM, ""),
+            "il Tavolare resta chiuso": "ErroreSegreti" in dopo.get(TAVOLARE, ""),
+            "tolto il bot, spariscono attività e copie": tolto == {"attività": "tolta", "copie dei segreti": "tolte"}}
+        mostra("Esito", {k: "sì" if v else "NO" for k, v in attesi.items()})
+        return 0 if all(attesi.values()) else 1
     finally:
         docker("rm", "-f", NOME)
 
 
 if __name__ == "__main__":
-    sys.exit({"persona": persona, "bot": dal_bot}[sys.argv[1]]() if len(sys.argv) > 1 else main())
+    sys.exit({"persona": persona, "bot": dal_bot, "cambia": cambia, "rimetti": rimetti, "togli": togli}[sys.argv[1]]() if len(sys.argv) > 1 else main())

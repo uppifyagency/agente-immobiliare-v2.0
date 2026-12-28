@@ -75,22 +75,64 @@ def esegui(argv, cartella, ambiente, stato, collegato):
             terminale.close(force=True)
 
 
+# --- copie per l'avvio senza desktop: S4U non carica le chiavi DPAPI personali ---
+
 def file_servizio():
-    from .portali import host
-    return host.cartella() / "telegram-autonomo.bin"
+    from .portali import segreti
+    return segreti.copia("telegram-token")
 
 
 def prepara_token(token, file=None):
-    """S4U non carica le chiavi DPAPI personali. Protegge il solo token del canale."""
-    import subprocess
-    import tempfile
     from .portali import segreti
 
     if not token:
         raise segreti.ErroreSegreti("Configurare il token Telegram prima dell'avvio autonomo")
-    file = file or file_servizio()
+    _scrivi_riservato(file or file_servizio(), segreti._dpapi(token.encode("utf-8"), cifra=True, macchina=True))
+
+
+def prepara_pit():
+    """La copia del PIT di Delera è legata al file cifrato dell'utente: se quello cambia o sparisce, non si apre più."""
+    from .portali import segreti
+
+    try:
+        cifrato = segreti._file(segreti.PIT).read_bytes()
+    except FileNotFoundError:  # nessun PIT: nessuna copia
+        return
+    _scrivi_riservato(segreti.copia(segreti.PIT),
+                      segreti._dpapi(segreti._dpapi(cifrato, cifra=False), cifra=True, macchina=True, legato=cifrato))
+
+
+def leggi_pit(cifrato):
+    from .portali import segreti
+    try:
+        return segreti._dpapi(segreti.copia(segreti.PIT).read_bytes(), cifra=False, legato=cifrato).decode("utf-8")
+    except FileNotFoundError:
+        raise segreti.ErroreSegreti("manca la copia per il bot") from None
+    except OSError:
+        raise segreti.ErroreSegreti("la copia per il bot non si apre o è di un PIT precedente") from None
+
+
+def pit_pronto():
+    """La copia per il bot c'è ed è quella del PIT salvato adesso."""
+    from .portali import segreti
+    try:
+        return bool(leggi_pit(segreti._file(segreti.PIT).read_bytes()))
+    except OSError:
+        return False
+
+
+def togli_copie():
+    from .portali import segreti
+    for nome in segreti.COPIE:
+        segreti.copia(nome).unlink(missing_ok=True)
+
+
+def _scrivi_riservato(file, dati):
+    import subprocess
+    import tempfile
+    from .portali import segreti
+
     file.parent.mkdir(parents=True, exist_ok=True)
-    dati = segreti._dpapi(token.encode("utf-8"), cifra=True, macchina=True)
     # Imposta i permessi prima di scrivere. Nessun segreto sulla riga di comando.
     # Senza Set-Acl: lanciato da PowerShell 7, Windows PowerShell non ne trova il modulo.
     script = """
@@ -109,7 +151,7 @@ $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid, 'Ful
         percorso.write_bytes(dati)
         percorso.replace(file)
     except (OSError, subprocess.SubprocessError) as exc:
-        raise segreti.ErroreSegreti("Impossibile proteggere il token del servizio Windows") from exc
+        raise segreti.ErroreSegreti("Impossibile proteggere la copia per il servizio Windows") from exc
     finally:
         percorso.unlink(missing_ok=True)
 

@@ -250,6 +250,7 @@ def test_attivita_di_windows_al_boot_e_ogni_5_minuti_un_giro_alla_volta(monkeypa
     monkeypatch.setattr(bot, "_esegui", comandi)
     monkeypatch.setattr(bot.segreti, "leggi", lambda nome: "prova")
     monkeypatch.setattr("motore.bot_windows.prepara_token", lambda token: None)
+    monkeypatch.setattr("motore.bot_windows.prepara_pit", lambda: None)
     assert "registrata" in bot.installa_avvio(a, "win32")
     comando = comandi.fatti[-1][-1]
     for pezzo in ("-AtStartup", "-RepetitionInterval (New-TimeSpan -Minutes 5)", "-MultipleInstances IgnoreNew",

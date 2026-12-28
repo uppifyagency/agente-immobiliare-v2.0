@@ -235,8 +235,9 @@ def installa_bot(domande: Domande, a: agenzia.Agenzia) -> None:
             return
         bot.accendi_qui(a)
     if sys.platform == "win32":
-        domande.di("Per partire senza desktop salvo una copia del token Telegram cifrata per questo PC. "
-                   "Solo il tuo account ha accesso al file. Chi ne ottiene una copia sul PC può decifrarla.")
+        domande.di("Per partire senza desktop salvo una copia del token Telegram e una del PIT di Delera, cifrate per questo PC. "
+                   "Solo il tuo account ha accesso ai file. Chi è amministratore del PC, o ha il disco senza BitLocker, può "
+                   "arrivarci: il PIT apre tutto il CRM.")
     quando = "all’accensione, anche senza desktop" if sys.platform == "win32" else "all’accesso al computer"
     if domande.si(f"Bot: installo l'avvio automatico ({quando}, e riparte da solo)?"):
         domande.di("Bot: avvio automatico " + bot.installa_avvio(a))
@@ -585,6 +586,9 @@ def configura(domande: Domande) -> list[Voce]:
         domande.di("Ponte con Chrome: " + ("installato" if cambiati else "già installato"))
     if scritta.telegram:
         installa_bot(domande, scritta)
+    elif sez("telegram"):  # con l'avvio automatico spariscono anche le copie dei segreti per il bot
+        bot.togli_avvio()
+        domande.di("Bot: avvio automatico tolto")
     dopo_archivio(domande, prima, scritta)
     return controlla()
 

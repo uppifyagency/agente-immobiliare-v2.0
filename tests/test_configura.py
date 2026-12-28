@@ -213,6 +213,8 @@ class TelegramFinto(http.server.BaseHTTPRequestHandler):
 @pytest.fixture
 def con_telegram(mondo, monkeypatch, tmp_path):
     monkeypatch.setattr("motore.bot_windows.prepara_token", lambda token: None)
+    monkeypatch.setattr("motore.bot_windows.prepara_pit", lambda: None)
+    monkeypatch.setattr("motore.bot_windows.pit_pronto", lambda: True)
     """Sopra il mondo: Telegram finto, HOME temporaneo, Claude Code, launchctl e schtasks finti."""
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), TelegramFinto)
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -293,7 +295,8 @@ def test_passo_telegram_la_prima_volta(con_telegram):
 
     bot_voci = {v.nome: v.pronta for v in voci if v.nome.startswith("Bot")}
     assert bot_voci == {"Bot Telegram": True, "Bot: regole e guardia": True, "Bot: programmi": True,
-                        "Bot: avvio automatico": True, "Bot: login di Claude": True}
+                        "Bot: avvio automatico": True, "Bot: login di Claude": True,
+                        **({"Bot: accesso a Delera": True} if sys.platform == "win32" else {})}
 
 
 def mondo_bot(con_telegram):
@@ -320,6 +323,15 @@ def test_passo_telegram_rilanciato_non_richiede_il_token_e_non_rifa_nulla(con_te
     assert ["/bin/claude", "plugin", "install"] not in fatti
     assert ["launchctl", "bootstrap"] not in [f[:2] for f in fatti]
     assert any("già installato" in m or "aggiornata" in m for m in domande.messaggi)
+
+
+def test_rispondere_no_al_bot_toglie_l_avvio_automatico(con_telegram, monkeypatch):
+    configura.configura(con_bot_la_prima_volta(con_telegram))
+    tolti = []
+    monkeypatch.setattr(bot, "togli_avvio", lambda: tolti.append(1))
+    # nome, zone, lavoro, consegne, location, portali, ufficio, bot no, archivio
+    configura.configura(Risposte("", "", "", "", "", "", "", "n", ""))
+    assert tolti == [1] and agenzia.carica().telegram is None
 
 
 def test_passo_telegram_con_un_token_salvato_che_non_va_lo_richiede(con_telegram):

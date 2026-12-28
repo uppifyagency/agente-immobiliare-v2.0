@@ -19,7 +19,7 @@ from .trasporto import _contesto_tls
 BASE = "https://services.leadconnectorhq.com"
 VERSIONE = "2021-07-28"
 USER_AGENT = "agente-immobiliare/0.1"  # con l'agente predefinito di urllib l'API risponde 403
-NOME_SEGRETO = "delera-pit"
+NOME_SEGRETO = segreti.PIT
 OGGETTO_IMMOBILE = "custom_objects.immobile"
 
 
@@ -29,7 +29,7 @@ class ErroreDelera(RuntimeError):
 
 @dataclass
 class Delera:
-    token: str
+    token: str = field(repr=False)
     location: str
     base: str = field(default_factory=lambda: BASE)  # letto a ogni istanza: i test lo spostano in locale
     _apri: object = field(default=None, repr=False)
@@ -44,7 +44,7 @@ class Delera:
             token = segreti.leggi(NOME_SEGRETO)
         except segreti.ErroreSegreti as errore:
             raise ErroreDelera(f"da questa sessione il PIT di Delera non si legge ({errore}). Su Windows capita al bot avviato senza "
-                               "desktop: quella richiesta va fatta da Claude Code aperto al computer") from None
+                               f"desktop: al computer lancia `{agenzia.COMANDO_CONFIGURA}` e rispondi sì all'avvio automatico del bot") from None
         if not token:
             raise ErroreDelera(f"manca il PIT di Delera su questo computer: lancia `{agenzia.COMANDO_CONFIGURA}`")
         return cls(token, location)

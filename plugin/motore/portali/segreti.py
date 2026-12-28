@@ -1,7 +1,8 @@
 """Segreti dell'agente cifrati per l'utente del computer: una sola interfaccia, due casseforti.
 
 - Windows: DPAPI (CryptProtectData) su un file nella cartella del ponte. Solo l'utente Windows che l'ha scritto può
-  rileggerlo. La copia opzionale per il bot senza desktop usa invece DPAPI macchina e ACL (bot_windows.py).
+  rileggerlo. Le copie per il bot senza desktop (token Telegram e PIT di Delera) usano invece DPAPI macchina e ACL
+  (bot_windows.py).
 - macOS: il Portachiavi di login, voce "password generica" con servizio `agente-immobiliare` e account = nome del
   segreto. Si usa il comando `security`; il valore passa sullo stdin di `security -i`, mai negli argomenti del
   processo, così non compare in `ps`. Si salva in base64: `find-generic-password -w` stampa in esadecimale i dati
@@ -18,6 +19,8 @@ import sys
 from . import host
 
 SERVIZIO = "agente-immobiliare"
+PIT = "delera-pit"
+COPIE = ("telegram-token", PIT)  # Windows: i segreti che il bot legge anche senza desktop
 _NOME_AMMESSO = re.compile(r"[a-z0-9][a-z0-9._@+-]*\Z")  # la chiocciola e il più servono agli indirizzi delle caselle
 VOCE_MANCANTE = 44  # errSecItemNotFound, il codice d'uscita di `security` quando la voce non c'è
 
@@ -37,19 +40,28 @@ def _file(nome: str):
     return host.cartella() / f"{nome}.bin"
 
 
-def _dpapi(dati: bytes, cifra: bool, *, macchina: bool = False) -> bytes:
-    """CryptProtectData / CryptUnprotectData: solo l'utente Windows che l'ha scritto può rileggerlo."""
+def copia(nome: str):
+    """telegram-autonomo.bin e delera-autonomo.bin."""
+    return host.cartella() / f"{nome.split('-')[0]}-autonomo.bin"
+
+
+def _dpapi(dati: bytes, cifra: bool, *, macchina: bool = False, legato: bytes = b"") -> bytes:
+    """CryptProtectData / CryptUnprotectData: solo l'utente Windows che l'ha scritto può rileggerlo. `macchina`: ogni utente
+    di questo computer. `legato`: si riapre solo con gli stessi byte."""
     import ctypes
     from ctypes import wintypes
 
     class Blob(ctypes.Structure):
         _fields_ = [("cbData", wintypes.DWORD), ("pbData", ctypes.POINTER(ctypes.c_char))]
 
-    ingresso = Blob(len(dati), ctypes.cast(ctypes.create_string_buffer(dati, len(dati)), ctypes.POINTER(ctypes.c_char)))
+    def blob(b: bytes) -> Blob:
+        return Blob(len(b), ctypes.cast(ctypes.create_string_buffer(b, len(b)), ctypes.POINTER(ctypes.c_char)))
+
+    ingresso, entropia = blob(dati), blob(legato)
     uscita = Blob()
     funzione = ctypes.windll.crypt32.CryptProtectData if cifra else ctypes.windll.crypt32.CryptUnprotectData
     flag = 4 if cifra and macchina else 0  # CRYPTPROTECT_LOCAL_MACHINE
-    if not funzione(ctypes.byref(ingresso), None, None, None, None, flag, ctypes.byref(uscita)):
+    if not funzione(ctypes.byref(ingresso), None, ctypes.byref(entropia) if legato else None, None, None, flag, ctypes.byref(uscita)):
         raise ErroreSegreti(f"DPAPI: errore {ctypes.GetLastError()}")
     try:
         return ctypes.string_at(uscita.pbData, uscita.cbData)
@@ -108,10 +120,15 @@ def salva(nome: str, valore: str) -> None:
     if _piattaforma() == "darwin":
         _portachiavi_salva(nome, valore)
         return
-    if nome == "telegram-token":
-        (host.cartella() / "telegram-autonomo.bin").unlink(missing_ok=True)
+    cifrato = _dpapi(valore.encode("utf-8"), cifra=True)
+    aveva_copia = nome in COPIE and copia(nome).exists()
+    if aveva_copia:
+        copia(nome).unlink()
     _file(nome).parent.mkdir(parents=True, exist_ok=True)
-    _file(nome).write_bytes(_dpapi(valore.encode("utf-8"), cifra=True))
+    _file(nome).write_bytes(cifrato)
+    if aveva_copia and nome == PIT:
+        from ..bot_windows import prepara_pit
+        prepara_pit()
 
 
 def leggi(nome: str) -> str:
@@ -120,9 +137,16 @@ def leggi(nome: str) -> str:
     if _piattaforma() == "darwin":
         return _portachiavi_leggi(nome)
     try:
-        return _dpapi(_file(nome).read_bytes(), cifra=False).decode("utf-8")
+        cifrato = _file(nome).read_bytes()
     except FileNotFoundError:
         return ""
+    try:
+        return _dpapi(cifrato, cifra=False).decode("utf-8")
+    except ErroreSegreti:
+        if nome != PIT:
+            raise
+        from ..bot_windows import leggi_pit  # senza desktop resta solo la copia
+        return leggi_pit(cifrato)
 
 
 def cancella(nome: str) -> bool:
@@ -130,8 +154,8 @@ def cancella(nome: str) -> bool:
     _controlla(nome)
     if _piattaforma() == "darwin":
         return _portachiavi_cancella(nome)
-    if nome == "telegram-token":
-        (host.cartella() / "telegram-autonomo.bin").unlink(missing_ok=True)
+    if nome in COPIE:
+        copia(nome).unlink(missing_ok=True)
     try:
         _file(nome).unlink()
         return True

@@ -68,7 +68,7 @@ if CONF.get("indice_vecchio") and Path(CONF["indice_vecchio"], "indice.sqlite").
 VIETATO = ("Vietato dal bot Telegram: niente comandi che cancellano, spengono, chiudono programmi o pubblicano. "
            "Rispondi in chat che questa azione la fa una persona al computer.")
 VIETATO_REGOLE = "Vietato dal bot Telegram: non si toccano impostazioni, token o regole del bot."
-VIETATO_TOKEN = "Vietato dal bot Telegram: il token del bot e le variabili d'ambiente non si leggono."
+VIETATO_TOKEN = "Vietato dal bot Telegram: token, chiavi salvate e variabili d'ambiente non si leggono."
 VIETATO_CLAUDE = ("Vietato dal bot Telegram: `claude` lanciato da qui accende un secondo bot sullo stesso token e "
                   "spegne questo. Rispondi in chat che va fatto da una persona al computer, fuori da questa cartella.")
 VIETATO_ARCHIVIO = ("Vietato dal bot Telegram: questa parte dell'archivio dell'agenzia non è aperta al bot. "
@@ -111,12 +111,15 @@ CANCELLA_OVUNQUE = re.compile(
     re.IGNORECASE,
 )
 TOKEN = re.compile(
-    r"telegram_bot_token|telegram-token|archivio-ics-|segreto_calendario|segreto_casella|\bsegreti\.leggi\b|"
+    r"telegram_bot_token|telegram-token|delera-pit|(telegram|delera)-autonomo|agente-immobiliare-ponte|\bbot_windows\b|\bleggi_(pit|token)\b|"
+    r"\b_dpapi\b|\bprotecteddata\b|crypt(un)?protectdata|\bnome_segreto\b|da_configurazione[\s\S]{0,400}(\.token\b|__dict__|\bvars\(|asdict)|"
+    r"archivio-ics-|segreto_calendario|segreto_casella|\bsegreti\.leggi\b|"
     r"\bprintenv\b|(^|[;&|\n]\s*)(env|set)\s*($|[;&|>\n])|"
     r"\b(get-childitem|gci|dir|ls)\s+env:|\[environment\]::getenvironmentvariable|"
     r"\bsecurity\s+(find|dump|delete)-|channels[\\/]telegram[\\/]\.env|\bps\s+(-\w*[eE]\w*|[auxwe]*e[auxwe]*)(\s|$)",
     re.IGNORECASE,
 )
+CARTELLA_SEGRETI = re.compile(r"agente-immobiliare-ponte|(telegram|delera)-autonomo")  # su Windows ci stanno i segreti cifrati
 # La password di una casella si chiama posta-<indirizzo>. Un indirizzo che comincia così, da solo, si può cercare.
 PASSWORD_POSTA = re.compile(r"\bposta-[\w.+-]+@", re.IGNORECASE)
 CASSAFORTE = re.compile(r"security|keyring|password|segreti|agente-immobiliare|\bponte\b|\.bin\b|[$*?%]", re.IGNORECASE)
@@ -778,6 +781,9 @@ def _archivio(nome: str, dati: dict):
 
 def decidi(tool: str, dati: dict, cwd: str = ""):
     qui = percorso(cwd) or BOT
+    if tool in ("Read", "Grep", "Glob", "Edit", "Write", "MultiEdit") and CARTELLA_SEGRETI.search(
+            percorso(" ".join(str(dati.get(c) or "") for c in ("file_path", "path", "pattern", "glob")))):
+        return "deny", VIETATO_TOKEN
     if tool in ("Bash", "PowerShell", "Monitor"):
         # Le file di spazi e a capo non dicono niente, e su migliaia le espressioni regolari rallentano molto.
         comando = re.sub(r"\s{2,}", lambda m: "\n" if "\n" in m.group() else " ", dati.get("command", ""))

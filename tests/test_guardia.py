@@ -63,6 +63,16 @@ CASI_WINDOWS = [
     ("PowerShell", {"command": "claude mcp list"}, "deny"),
     ("PowerShell", {"command": r"cd C:\x; claude -p 'ciao'"}, "deny"),
     ("Read", {"file_path": r"C:\Users\agente\.claude\channels\telegram\.env"}, "deny"),
+    # le chiavi salvate e le copie per il bot
+    ("PowerShell", {"command": r"Get-Content $env:LOCALAPPDATA\agente-immobiliare-ponte\delera-autonomo.bin"}, "deny"),
+    ("PowerShell", {"command": r"Copy-Item $env:LOCALAPPDATA\agente-immobiliare-ponte C:\x -Recurse"}, "deny"),
+    ("PowerShell", {"command": "python -c \"from motore import bot_windows as b; print(b.leggi_pit(b''))\""}, "deny"),
+    ("PowerShell", {"command": "python -c \"from motore.portali import segreti as s; print(s.leggi('delera-pit'))\""}, "deny"),
+    ("PowerShell", {"command": "python -c \"from motore import delera as d; print(d.Delera.da_configurazione().token)\""}, "deny"),
+    ("PowerShell", {"command": "[Security.Cryptography.ProtectedData]::Unprotect($b, $e, 'LocalMachine')"}, "deny"),
+    ("Read", {"file_path": r"C:\Users\agente\AppData\Local\agente-immobiliare-ponte\delera-pit.bin"}, "deny"),
+    ("Grep", {"pattern": "x", "path": r"C:\Users\agente\AppData\Local\agente-immobiliare-ponte"}, "deny"),
+    ("Glob", {"pattern": "**/delera-autonomo.bin"}, "deny"),
     # conferma sul telefono: per eliminare
     ("PowerShell", {"command": r"cd C:\x; python strumenti/delera.py api DELETE /contacts/abc"}, "ask"),
     ("PowerShell", {"command": "Invoke-RestMethod -Method Delete -Uri https://services.leadconnectorhq.com/contacts/x"},
