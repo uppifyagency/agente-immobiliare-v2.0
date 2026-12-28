@@ -160,6 +160,10 @@ def test_una_scrittura_interrotta_o_scaduta_non_lascia_copie(cassaforte, monkeyp
         raise subprocess.TimeoutExpired(argv, 120)
     monkeypatch.setattr(bot, "avvio_installato", lambda piattaforma: False)
     monkeypatch.setattr(bot, "_esegui", scade)
+    with pytest.raises(subprocess.TimeoutExpired):
+        bot.togli_avvio("win32")
+    assert not bot.resta_installato("win32")
+    (tmp_path / "autonomo-xyz.tmp").write_bytes(b"cifrato")
     assert bot.resta_installato("win32")
     with pytest.raises(subprocess.TimeoutExpired):
         bot.installa_avvio(con_bot(monkeypatch, tmp_path), "win32")

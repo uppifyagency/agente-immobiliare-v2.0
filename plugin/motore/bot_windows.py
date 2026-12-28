@@ -139,6 +139,8 @@ def _scrivi_riservato(file, dati):
     from .portali import segreti
 
     file.parent.mkdir(parents=True, exist_ok=True)
+    for resto in file.parent.glob("autonomo-*.tmp"):  # di una scrittura interrotta
+        resto.unlink(missing_ok=True)
     # Imposta i permessi prima di scrivere. Nessun segreto sulla riga di comando.
     # Senza Set-Acl: lanciato da PowerShell 7, Windows PowerShell non ne trova il modulo.
     script = """

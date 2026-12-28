@@ -425,9 +425,9 @@ def togli_avvio(piattaforma: str = sys.platform, etichetta: str = ETICHETTA, car
         file_plist(etichetta, cartella_agenti).unlink(missing_ok=True)
     elif piattaforma == "win32":
         from . import bot_windows
+        bot_windows.togli_copie()  # prima le copie: restano fuori anche se schtasks non risponde
         _esegui(["schtasks", "/end", "/tn", ATTIVITA])
         _esegui(["schtasks", "/delete", "/tn", ATTIVITA, "/f"])
-        bot_windows.togli_copie()
 
 
 # --- prerequisiti: Claude, Bun, plugin Telegram, cartella accettata ---
