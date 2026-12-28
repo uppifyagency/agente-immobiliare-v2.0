@@ -156,6 +156,11 @@ python3 -m motore.configura --controlla
 
 ## Aggiornare
 
+Se hai la 0.6.0 o una versione più recente, segui la prima procedura. Se hai la 0.5.1, o se `git pull` si ferma con «divergent
+branches» o «unrelated histories», segui [Dalla 0.5.1](#dalla-051).
+
+### Dalla 0.6.0 in poi
+
 Chiudi Claude Code, apri Google Chrome, poi da un terminale nuovo:
 
 ```sh
@@ -173,9 +178,70 @@ python3 -m motore.configura --controlla
 `python3 -m motore.configura`, premi **Invio** su tutte le domande e poi
 [riavvia il bot](funzioni/bot-telegram.md#avvio-automatico). Finché non lo fai, il controllo lo segna «manca».
 
-Dalla 0.5.1 alla 0.6.0 `agenzia.toml` resta com'è e, senza il bot, non serve rilanciare la
-configurazione. Archivio e posta sono spenti finché non la rilanci e rispondi sì. Su Mac fai una volta il punto 6 del [passo 1](#1-installa-i-programmi), se non
-l'hai già fatto. Le novità sono nelle [note di rilascio](note-di-rilascio.md).
+### Dalla 0.5.1
+
+Il repository è ripartito da una storia nuova, quindi `git pull` non funziona: il plugin si scarica di nuovo. Il resto non si
+rifà. `agenzia.toml`, le ricerche e le consegne stanno di solito in `~/agente-immobiliare`, i segreti nella cassaforte del
+computer, l'estensione di Chrome in una cartella sua: nessuno di questi è nella cartella del plugin.
+
+> [!WARNING]
+> `agente-immobiliare` è la cartella con i dati dell'agenzia. Non rinominarla e non cancellarla. In questa procedura si tocca
+> solo `agente-immobiliare-v2.0`.
+
+1. Chiudi Claude Code e apri Google Chrome. Se usi il bot Telegram, fermalo:
+   - macOS: `launchctl bootout gui/$(id -u)/it.uppify.agente-immobiliare.bot`
+   - Windows, in PowerShell aperto come amministratore:
+     `Disable-ScheduledTask AgenteImmobiliare-BotTelegram; Stop-ScheduledTask AgenteImmobiliare-BotTelegram`
+2. Apri un terminale nuovo e metti da parte la cartella vecchia. Se non è nella tua cartella utente, prima entra con `cd` nella
+   cartella che la contiene.
+
+   ```sh
+   mv agente-immobiliare-v2.0 agente-immobiliare-vecchio
+   ```
+
+   Su Windows: `ren agente-immobiliare-v2.0 agente-immobiliare-vecchio`. Se la cartella risulta in uso, riavvia il computer e riprova.
+3. Nello stesso terminale scarica la versione nuova. Ha lo stesso nome e lo stesso posto di prima, così gli avvii automatici
+   la trovano:
+
+   ```sh
+   git clone https://github.com/uppifyagency/agente-immobiliare-v2.0.git
+   cd agente-immobiliare-v2.0
+   python3 -m pip install -e .
+   cd plugin
+   python3 installa_ponte.py --ricarica
+   python3 -m motore.configura --controlla
+   ```
+
+   La tabella finale deve dire «pronta» per le voci che lo erano già. Quelle del bot restano «manca» fino al punto 5.
+4. Su Mac fai il punto 6 del [passo 1](#1-installa-i-programmi), se non l'hai già fatto.
+5. Se usi il bot Telegram, aggiorna Claude Code con `claude update`. Poi apri un terminale nuovo nella cartella che contiene
+   `agente-immobiliare-v2.0`, rilancia la configurazione e premi **Invio** su tutte le domande:
+
+   ```sh
+   cd agente-immobiliare-v2.0/plugin
+   python3 -m motore.configura
+   ```
+
+   Su Windows apri PowerShell come amministratore e scrivi prima `cd ~`, che porta nella tua cartella utente: vedi
+   [Aggiornamento Windows](funzioni/bot-telegram.md#aggiornamento-windows). Il bot riparte da solo, su Windows entro cinque minuti.
+6. Da ora apri Claude Code dalla cartella `agente-immobiliare-v2.0`, non più da `plugin/`: vedi il
+   [passo 5](#5-apri-claude-code-con-il-plugin). Poi scrivi «È tutto pronto?».
+7. Quando tutto funziona, guarda se nella cartella vecchia hai lasciato file tuoi. Da un terminale nuovo, nella cartella che
+   la contiene:
+
+   ```sh
+   git -C agente-immobiliare-vecchio status --short --ignored -- ":(exclude)*__pycache__*" ":(exclude)*.egg-info/"
+   ```
+
+   Se il comando non scrive niente, sposta `agente-immobiliare-vecchio` nel Cestino. Se elenca dei file, prima copia altrove
+   quelli che ti servono.
+
+Senza il bot non serve rilanciare la configurazione. Archivio e posta sono spenti finché non la rilanci e rispondi sì. Su Mac,
+se vuoi l'archivio e il plugin sta in Scrivania, Documenti o Download, al punto 3 scaricalo nella cartella utente. In quel caso
+rifai a mano la pianificazione del [giro del Tavolare](../plugin/skills/tavolare/references/giro.md#automazione), se la usi:
+contiene il percorso vecchio.
+
+Le novità sono nelle [note di rilascio](note-di-rilascio.md).
 
 ## Se qualcosa non va
 

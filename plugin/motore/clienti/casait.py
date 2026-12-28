@@ -137,7 +137,7 @@ FILTRI_DEF: dict[str, Filtro] = {
         "relevance", "date-desc", "date-asc", "price-asc", "price-desc", "surface-asc", "surface-desc")}),
 }
 
-# Ordine dei parametri negli uri restituiti da apireq (apireq/A.json, B.json, C.json).
+# Ordine dei parametri negli uri restituiti da apireq.
 ORDINE = ["tr", "propertyTypeGroup", "propertyTypes", "q", "price", "mqPrice", "payment", "mq", "rooms", "bathrooms",
           "parkingSpaces", "constructionYear", "condition", "heating", "garden", "balconyTerrace", "furniture",
           "publicationDt", "publisher", "rentType", "availability", "energyClass", "level", "liftIfAtLeast", "lift",
@@ -260,7 +260,7 @@ def _codici(chiave: str, f: Filtro, valore) -> list[str]:
 
 
 def _q_object(p: dict[str, list[str]]) -> dict:
-    """Dai codici dell'uri al qObject che la pagina manda ad apireq (stessa forma di apireq/A.json..D.json)."""
+    """Dai codici dell'uri al qObject che la pagina manda ad apireq (esempio: tests/fixtures/scoperta/casait/apireq/A.json)."""
     q = {}
     for k, codici in p.items():
         if k in ("sortType", "page"):

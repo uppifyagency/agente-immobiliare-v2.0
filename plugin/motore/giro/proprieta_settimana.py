@@ -162,14 +162,14 @@ def eta(p: dict, oggi: date) -> int | None:
     return oggi.year - n.year - ((oggi.month, oggi.day) < (n.month, n.day)) if n else None
 
 
-def persone(lista, oggi: date) -> tuple[str, str, str, int, int | None, int | None]:
+def persone(lista, oggi: date) -> tuple[str, str, str, int, int | None]:
     lista = lista or []
     nomi = [p.get("denominazione") or f"{p.get('cognome') or ''} {p.get('nome') or ''}".strip() for p in lista]
     cf = [p.get("codiceFiscale") or "" for p in lista]
     eta_ = [eta(p, oggi) for p in lista]
     anni = [e for e in eta_ if e is not None]
     return ("; ".join(nomi), "; ".join(cf), "; ".join("" if e is None else str(e) for e in eta_), len(lista),
-            min(anni, default=None), max(anni, default=None))
+            min(anni, default=None))
 
 
 FOGLI = {

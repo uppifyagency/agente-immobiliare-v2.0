@@ -5,7 +5,7 @@ casadaprivato.it (ASP.NET WebForms) non espone un'API JSON per la lista risultat
 (`div#property-listing > div.item`), il totale in `div.total-properties h2 strong` e la
 paginazione in `div.pagination`. Il client chiede quella pagina al trasporto e la legge con la
 libreria standard (re + html.unescape). La forma dell'URL dei filtri è quella che restituisce
-/handler/ricerca.ashx, il servizio che il bottone Cerca chiama per sapere dove andare (vedi README).
+/handler/ricerca.ashx, il servizio che il bottone Cerca chiama per sapere dove andare.
 
 Nessun antibot visto: TRASPORTO = "http". Il client non fa HTTP da solo, usa solo
 `trasporto.get(...)`; su blocco il trasporto solleva `Bloccato` e ci si ferma.

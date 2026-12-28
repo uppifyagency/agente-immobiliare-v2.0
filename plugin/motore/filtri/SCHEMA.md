@@ -78,7 +78,7 @@ Il predicato di fatto è `strumenti/cancello.py <portale>`.
 
 Nei campi `esempio`, `evidenza`, `note` e `url_base_ricerca` i luoghi sono segnaposto: `<comune>`, `<provincia>`, `<regione>`,
 `<area>` (l'area properstar della provincia) e `<altro comune>` per i comuni vicini. I conteggi misurati dal vivo non si
-riportano. I percorsi dell'archivio delle prove, che non è nel repository, sono scritti "archivio
-delle prove". Le voci `prova` usano Bologna, la città delle risposte di
+riportano. L'archivio delle prove non è nel repository: i suoi percorsi sono scritti "archivio
+delle prove", e i file citati per nome in `evidenza` e `note` (registrazioni, catture, script dei siti) stanno lì. Le voci `prova` usano Bologna, la città delle risposte di
 prova generate (`strumenti/sintetiche`), e un altro comune dove serve: quelle con una zona o un id non sono ancora state
 provate dal vivo. Le zone in `valori` sono solo esempi di Bologna: i client le leggono dal sito per il comune cercato.

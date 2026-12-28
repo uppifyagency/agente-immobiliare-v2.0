@@ -28,6 +28,10 @@ elencati in [Installazione](installazione.md#prima-di-iniziare) e rilancia la co
 
 ## Installazione
 
+### `git pull` si ferma con «divergent branches» o «unrelated histories»
+
+Il repository è ripartito da una storia nuova. Non forzare: segui [Dalla 0.5.1](installazione.md#dalla-051).
+
 ### In Claude Code mancano gli strumenti di ricerca
 
 Il server MCP non è partito. Di solito non trova Python.

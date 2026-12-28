@@ -5,7 +5,7 @@ La pagina `/<vendita|affitto>/<luogo>[/<tipologia>]?<filtri>` contiene i risulta
 c'è la risposta, già scaricata dal server, di `https://api.cercacasa.it/api/listings/search`
 con `total`, `page` (da 0), `limit` (15) e `listings`. L'API sta su un'altra origine, quindi il client
 chiede la pagina HTML al trasporto e legge quel blocco. La forma dell'URL dei filtri viene dal bundle
-Angular (generateSearchURL, generateQueryParams, setParamsForVenditaAndAffitto), vedi README.
+Angular (generateSearchURL, generateQueryParams, setParamsForVenditaAndAffitto).
 
 Nessun antibot visto: TRASPORTO = "http". Il client non fa HTTP da solo: usa solo
 `trasporto.get(...)`. Su blocco il trasporto solleva `Bloccato` e ci si ferma.
