@@ -49,11 +49,9 @@ Le mail passano dal connettore di posta. Quelle solo per indirizzi dell'agenzia 
 Di un file condiviso e di un evento già in calendario la richiesta mostra a chi vanno e il codice, non il contenuto: fatti dire
 in chat di che cosa si tratta prima di premere **Allow**.
 
-**Limite su Windows.** L'avvio automatico gira senza desktop (S4U), e secondo la
-[documentazione di Microsoft](https://learn.microsoft.com/en-us/windows/win32/taskschd/principal-logontype) un'attività così non
-arriva ai dati cifrati dell'utente. Il token di Delera è cifrato per l'utente, quindi da quel bot può non essere leggibile: vale
-per tutto il CRM, `invia_messaggio` compreso. In quel caso il bot lo dice e non manda niente, e la richiesta va fatta da Claude
-Code aperto al computer. Non è provato su Windows.
+**Su Windows** il bot parte senza desktop, quindi usa una copia del PIT di Delera fatta per lui. Se la copia manca o è di un PIT
+precedente, il bot lo dice e non manda niente: rifai l'[aggiornamento Windows](#aggiornamento-windows). Chi può leggere la copia è
+scritto in [Sicurezza](../sicurezza.md#le-copie-per-il-bot-su-windows).
 
 La richiesta arriva a tutte le persone ammesse e vale la prima risposta. È il comportamento del plugin Telegram ufficiale,
 che il core usa senza modifiche.
@@ -106,13 +104,22 @@ arrivati nel frattempo possono restare senza risposta e vanno rimandati. Telegra
 Dalla radice del progetto esegui `py -m pip install -e .` per installare pywinpty e psutil.
 Ferma il bot precedente e disabilita eventuali attività personalizzate per lo stesso canale.
 Da `plugin/` rilancia `py -m motore.configura` con l'account del bot e i permessi per registrare
-un'attività al boot. Accetta l'avvio automatico dopo aver letto le [regole sul token](../sicurezza.md).
+un'attività al boot. Accetta l'avvio automatico dopo aver letto [chi può leggere le copie](../sicurezza.md#le-copie-per-il-bot-su-windows).
 La configurazione sostituisce l'attività del core con lo stesso nome. Aggiornare solo i file
-lascia il vecchio trigger al login. Dopo una rotazione del token ripeti la configurazione.
+lascia il vecchio trigger al login.
+
+**Se il bot c'era già**, fai questi passi una volta, altrimenti dopo un riavvio del PC può non arrivare a Delera:
+
+1. Rilancia `py -m motore.configura` da PowerShell aperto come amministratore, con l'account del bot.
+2. Premi **Invio** su tutto e rispondi sì all'avvio automatico.
+3. Riavvia il bot con il comando in fondo a questa sezione.
+
+Nella tabella finale la voce «Bot: accesso a Delera» deve dire «pronta». Se cambi il PIT nella configurazione, la copia si rifà da
+sola. Se cambi il token Telegram, rispondi di nuovo sì all'avvio automatico e riavvia il bot.
 
 Controlla `Get-ScheduledTask AgenteImmobiliare-BotTelegram`, `Get-ScheduledTaskInfo AgenteImmobiliare-BotTelegram`
-e `avvii.log` nella cartella del bot. Per rimuovere l'avvio e la copia del token di servizio, dalla cartella
-`plugin/` esegui `py -c "from motore.bot import togli_avvio; togli_avvio()"`.
+e `avvii.log` nella cartella del bot. Per rimuovere l'avvio e le copie dei segreti rispondi no
+al bot nella configurazione guidata, oppure dalla cartella `plugin/` esegui `py -c "from motore.bot import togli_avvio; togli_avvio()"`.
 
 Per riavviarlo su macOS:
 
@@ -131,4 +138,5 @@ Senza il primo comando un bot già acceso resta com'è.
 Riga 8 di [FUNZIONI.md](../../FUNZIONI.md). La conferma ✅ dal telefono per eliminare è provata dal vivo
 su Windows. Nel core: i casi della guardia, il divieto e la conferma dentro Claude Code vero con un canale finto, l'invio su
 un Delera finto, i file generati, il controllo del login e il LaunchAgent su Mac. Non provati nel core: un messaggio vero da
-Telegram, un messaggio vero a un cliente, la sessione del bot sotto launchd e l'avvio sicuro su Windows.
+Telegram, un messaggio vero a un cliente e la sessione del bot sotto launchd. Su Windows è provato che l'attività parte dopo un
+riavvio e legge un Delera finto senza che nessuno entri, in un contenitore; non la sessione di Claude lanciata da lì.

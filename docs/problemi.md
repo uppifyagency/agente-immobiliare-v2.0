@@ -176,8 +176,9 @@ spediscila tu. Per le mail interne che chiedono conferma, aggiungi gli indirizzi
 
 ### «Da questa sessione il PIT di Delera non si legge»
 
-Su Windows il bot avviato senza desktop può non arrivare ai segreti cifrati dell'utente. Non è partito niente. Fai la richiesta
-da Claude Code aperto al computer. Vedi [Bot Telegram](funzioni/bot-telegram.md#scrivere-a-un-cliente).
+Su Windows il bot avviato senza desktop usa una copia del PIT. Il messaggio dice se manca o se è di un PIT precedente. Non è
+partito niente. Sul computer rilancia la configurazione guidata e rispondi sì all'avvio automatico del bot. Vedi
+[Aggiornamento Windows](funzioni/bot-telegram.md#aggiornamento-windows).
 
 ### Il bot risponde due volte
 

@@ -54,6 +54,7 @@ Cosa prova, voce per voce:
 | Bot: regole e guardia | scrive la cartella del bot e l'elenco degli ammessi | dice cosa è da aggiornare |
 | Bot: programmi | Claude Code, Bun, plugin Telegram nella cartella del bot | installa il plugin, dice come installare il resto |
 | Bot: avvio automatico | LaunchAgent (macOS) o attività pianificata (Windows) | lo installa se rispondi sì |
+| Bot: accesso a Delera (solo Windows) | la copia del PIT per il bot c'è ed è quella giusta | rilancia e rispondi sì all'avvio automatico |
 | Bot: login di Claude | login normale di claude.ai | dice di rifare `claude auth login` |
 | Archivio: cartelle, calendari | cartelle esistenti, ogni calendario scaricato e letto | richiede il percorso o l'indirizzo |
 | Archivio: posta | entra in ogni casella ed elenca le cartelle | richiede la password, 3 volte |
@@ -79,8 +80,9 @@ Dopo il Tavolare la configurazione chiede se l'agenzia usa il bot. Se sì:
    scrivi al bot da Telegram, e quando risponde chiudi con `/exit`.
 7. **Avvio automatico**: su macOS un LaunchAgent (`it.uppify.agente-immobiliare.bot`) che parte all'accesso e riparte
    quando la sessione si chiude; su Windows l'attività `AgenteImmobiliare-BotTelegram`, al boot senza desktop e ogni
-   5 minuti, con una sola istanza. Richiede pywinpty e psutil. Spiega prima che la copia di servizio del token
-   Telegram usa DPAPI macchina con accesso al file riservato all'utente. Non installare due attività per lo stesso bot.
+   5 minuti, con una sola istanza. Richiede pywinpty e psutil. Spiega prima che salva due copie, del token Telegram e del
+   PIT di Delera, leggibili anche senza desktop: il file è riservato all'utente, ma un amministratore del PC o chi prende un
+   disco senza BitLocker può arrivarci, e il PIT apre tutto il CRM. Non installare due attività per lo stesso bot.
 
 Cosa fa il bot da solo e cosa chiede: tutto parte subito tranne eliminare (contatti, opportunità, file su Drive, mail,
 eventi, chiamate DELETE), che chiede ✅ ai telefoni delle persone ammesse. Cancellare file, spegnere, chiudere

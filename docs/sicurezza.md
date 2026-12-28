@@ -40,11 +40,39 @@ La cassaforte è `plugin/motore/portali/segreti.py`:
 - **macOS**: il Portachiavi di login, voce «password generica» con servizio `agente-immobiliare`. Il valore passa al
   comando `security` dallo standard input, mai negli argomenti, così non compare nell'elenco dei processi.
 - **Windows**: DPAPI. Il file cifrato sta in `%LOCALAPPDATA%\agente-immobiliare-ponte`. Solo l'utente Windows che lo
-  ha scritto può rileggerlo. Per l'avvio automatico senza desktop, la procedura chiede prima conferma e
-  crea anche `telegram-autonomo.bin` per il solo token Telegram. Questa copia usa DPAPI macchina e
-  un elenco di permessi esplicito per l'utente che installa. Chi ottiene il file può decifrarlo sullo
-  stesso PC. Non copiarlo nelle consegne o nei backup condivisi. La sostituzione o cancellazione del
-  token invalida la copia locale. Riconfigura l'avvio dopo aver cambiato il token.
+  ha scritto può rileggerlo. L'avvio automatico del bot senza desktop aggiunge due copie, descritte qui sotto.
+
+### Le copie per il bot su Windows
+
+Il bot parte anche quando nessuno è entrato in Windows, e allora i segreti cifrati per l'utente possono non aprirsi. Prima di
+installare l'avvio automatico la configurazione chiede conferma e crea due file nella stessa cartella:
+`telegram-autonomo.bin`, con il token Telegram, e `delera-autonomo.bin`, con il PIT di Delera. **Il PIT apre tutto il CRM.**
+
+| Chi | Può leggere le copie? |
+|---|---|
+| L'utente Windows che ha installato il bot, e ogni programma che gira con lui | sì, come già per i segreti dell'utente |
+| Un altro utente del PC, non amministratore | no: il file ha un solo permesso, per chi installa, e non ne eredita altri |
+| Un amministratore del PC | sì: può cambiare i permessi, e la cifratura è del PC, non della persona |
+| Chi prende il disco del PC | sì, se il disco non è cifrato. Tieni acceso BitLocker |
+| Chi ha solo i file, su un altro PC | no |
+
+- **PIT cambiato.** La configurazione rifà la copia nello stesso momento, e il bot usa il PIT nuovo dalla richiesta dopo. La copia
+  si apre solo insieme al PIT salvato in quel momento: una copia vecchia non funziona, e il bot lo dice.
+- **Token Telegram cambiato.** La copia vecchia sparisce. Rispondi sì all'avvio automatico per rifarla.
+- **Bot tolto.** Rispondi no al bot nella configurazione guidata, oppure usa il comando di
+  [Bot Telegram](funzioni/bot-telegram.md#aggiornamento-windows): spariscono l'attività e le due copie. Fallo **prima** di cancellare
+  il plugin, altrimenti restano sul PC.
+- **PIT finito in mani sbagliate.** Cancellare i file non basta: rigeneralo in Delera.
+
+Gli altri segreti non hanno una copia:
+
+| Segreto | Dal bot senza desktop |
+|---|---|
+| Token del Tavolare | chiuso. Serve comunque Chrome, che vuole il desktop |
+| Indirizzi dei calendari, password delle caselle | chiusi, e al bot non servono: cerca nell'indice già pronto. Li usa solo l'aggiornamento dell'archivio, che gira con l'utente collegato |
+| Token Telegram | letto all'accensione. Il giro del Tavolare e il controllo dell'installazione, se lanciati dal bot, non lo leggono: vanno lanciati dal computer |
+
+### Regole per tutti i segreti
 
 I segreti non stanno in `agenzia.toml`, né in un file `.env`, né nella chat. Il token del bot passa solo
 nell'ambiente della sessione del bot, all'accensione. Se qualcuno incolla un PIT o un token in una chat, va
@@ -117,7 +145,8 @@ La guardia `plugin/bot/guardia.py` legge ogni comando della sessione del bot pri
 
 - cancellare file, spegnere, riavviare, chiudere programmi;
 - `git push`;
-- leggere il token o le variabili d'ambiente (`printenv`, `env`, `Get-ChildItem env:`, Portachiavi);
+- leggere i token, il PIT, le loro copie o le variabili d'ambiente (`printenv`, `env`, `Get-ChildItem env:`, Portachiavi, la
+  cartella dei segreti su Windows);
 - cambiare impostazioni, regole, `agenzia.toml` e l'avvio automatico;
 - lanciare `claude`, che accenderebbe un secondo bot sullo stesso token;
 - cercare nell'archivio fuori dalle fonti di `[archivio] bot`;
@@ -139,7 +168,8 @@ caratteri jolly, le variabili più comuni e le ricerche o le copie di una cartel
 macOS, Windows, PowerShell e `python -c`. Una ricerca su tutta la cartella dell'utente passa con un filtro sui nomi, per
 esempio `*.pdf`. Un comando che non riesce a controllare in 5 secondi lo nega. Possono passare:
 
-- un programma scritto in un file e poi lanciato: la guardia vede il lancio, non quello che c'è dentro;
+- un programma scritto in un file e poi lanciato: la guardia vede il lancio, non quello che c'è dentro. Può arrivare così anche ai
+  segreti che il bot sa aprire, PIT compreso;
 - un percorso calcolato o codificato (base64, pezzi di testo, una variabile letta da un file o da un altro comando), una
   funzione di shell, un filtro o una cartella passati in una variabile;
 - una ricerca di un numero su tutta la cartella dell'utente (`*2024*`), che può capitare nel nome di un messaggio della

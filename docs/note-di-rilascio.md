@@ -1,5 +1,15 @@
 # Note di rilascio
 
+## Dopo la 0.6.0
+
+**Su Windows il bot Telegram arriva a Delera anche dopo un riavvio, senza che nessuno entri nel PC.** Prima poteva rispondere che il
+token di Delera non si legge. Se hai già il bot su Windows, rilancia una volta la configurazione guidata e rispondi sì all'avvio
+automatico: [i passi](funzioni/bot-telegram.md#aggiornamento-windows). La configurazione salva sul PC una copia del PIT per il bot:
+[chi può leggerla](sicurezza.md#le-copie-per-il-bot-su-windows).
+
+L'avvio automatico si installa anche se lanci la configurazione da PowerShell 7: prima si fermava. Rispondere no al bot nella
+configurazione ora toglie anche l'avvio automatico, su Windows e su Mac.
+
 ## 0.6.0
 
 ### Cosa c'è di nuovo
@@ -57,7 +67,7 @@ Segui [Aggiornare](installazione.md#aggiornare). La tua configurazione resta com
 - **L'aggiornamento a orario**: su Mac è provato che il sistema lancia l'aggiornamento, non che lo faccia all'ora scelta. Su Windows
   non è provato nessuno dei due.
 - **Il bot che scrive a un cliente**: la conferma e l'invio sono provati su Mac con un canale e un Delera finti, mai con un messaggio
-  vero. Su Windows il bot parte senza desktop e può non leggere il token di Delera: allora lo dice e non manda niente.
+  vero.
 - **Il bot che si ferma senza login**: è provato con un login simulato, non con uno davvero scaduto.
 - **La finestra per scrivere la password di una casella**: non è provata con una persona che scrive, né su Windows né su Mac.
 - **Servizi veri**: calendari e caselle sono provati con server di prova sullo stesso computer, non con Google o un altro fornitore.
