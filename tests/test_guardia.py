@@ -75,6 +75,7 @@ CASI_WINDOWS = [
     ("PowerShell", {"command": "python -c \"from motore.delera import Delera as D; print(vars(D.da_configurazione()))\""}, "deny"),
     ("PowerShell", {"command": "python -c \"import dataclasses as d; from motore.delera import Delera as D; print(d.astuple(D.da_configurazione()))\""}, "deny"),
     ("PowerShell", {"command": "python -c \"from motore.delera import Delera as D; print(D.da_configurazione().ok('GET', '/contacts/')['nextPageToken'])\""}, None),
+    ("PowerShell", {"command": "python -c \"import json; from motore.delera import Delera as D; print(json.dumps(D.da_configurazione().ok('GET', '/contacts/')))\""}, None),
     ("PowerShell", {"command": "[Security.Cryptography.ProtectedData]::Unprotect($b, $e, 'LocalMachine')"}, "deny"),
     ("Read", {"file_path": r"C:\Users\agente\AppData\Local\agente-immobiliare-ponte\delera-pit.bin"}, "deny"),
     ("Grep", {"pattern": "x", "path": r"C:\Users\agente\AppData\Local\agente-immobiliare-ponte"}, "deny"),
