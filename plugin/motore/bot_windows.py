@@ -92,13 +92,14 @@ def prepara_token(token, file=None):
     file.parent.mkdir(parents=True, exist_ok=True)
     dati = segreti._dpapi(token.encode("utf-8"), cifra=True, macchina=True)
     # Imposta i permessi prima di scrivere. Nessun segreto sulla riga di comando.
+    # Senza Set-Acl: lanciato da PowerShell 7, Windows PowerShell non ne trova il modulo.
     script = """
 $ErrorActionPreference = 'Stop'
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
 $acl = New-Object Security.AccessControl.FileSecurity
 $acl.SetAccessRuleProtection($true, $false)
 $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid, 'FullControl', 'Allow'))
-Set-Acl -LiteralPath $env:BOT_FILE_TEMP -AclObject $acl
+[IO.File]::SetAccessControl($env:BOT_FILE_TEMP, $acl)
 """
     with tempfile.NamedTemporaryFile(dir=file.parent, delete=False) as tmp:
         percorso = Path(tmp.name)

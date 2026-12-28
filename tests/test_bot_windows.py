@@ -1,11 +1,17 @@
 from types import SimpleNamespace
+import json
 import subprocess
 import sys
+import time
+import uuid
+from pathlib import Path
 
 import pytest
 
-from motore import bot_windows as servizio
+from motore import bot, bot_windows as servizio, delera
 from motore.portali import segreti
+from tests import delera_finto
+from tests.test_bot import con_bot
 
 
 def test_quattro_assenze_consecutive():
@@ -75,3 +81,30 @@ def test_acl_negata_non_lascia_copie(tmp_path, monkeypatch):
     with pytest.raises(segreti.ErroreSegreti):
         servizio.prepara_token("finto", tmp_path / "prova.bin")
     assert not list(tmp_path.iterdir())
+
+
+# --- vero: DPAPI, permessi e un'attività senza desktop. Solo segreti inventati ---
+
+solo_windows = pytest.mark.skipif(sys.platform != "win32", reason="DPAPI, permessi e attività solo su Windows")
+
+
+def permessi(file: Path) -> dict:
+    """Le voci dei permessi: quante, quante ereditate, se sono solo dell'utente di adesso."""
+    script = """
+$a = [IO.File]::GetAccessControl($env:PROVA_FILE)
+$io = [Security.Principal.WindowsIdentity]::GetCurrent().User
+$v = @($a.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]))
+"$($v.Count) $(@($v | Where-Object { $_.IsInherited }).Count) $(@($v | Where-Object { $_.IdentityReference -ne $io }).Count)"
+"""
+    r = subprocess.run(["powershell.exe", "-NoProfile", "-Command", script], capture_output=True, text=True, check=True,
+                       env={**servizio.os.environ, "PROVA_FILE": str(file)}, timeout=60)
+    voci, ereditate, altrui = map(int, r.stdout.split())
+    return {"voci": voci, "ereditate": ereditate, "altrui": altrui}
+
+
+@solo_windows
+def test_vero_la_copia_e_solo_dell_utente_anche_da_powershell_7(tmp_path, monkeypatch):
+    moduli = Path(servizio.os.environ["ProgramFiles"]) / "PowerShell" / "7" / "Modules"
+    monkeypatch.setenv("PSModulePath", f"{moduli};{servizio.os.environ.get('PSModulePath', '')}")
+    servizio.prepara_token("valore-finto", tmp_path / "copia.bin")
+    assert permessi(tmp_path / "copia.bin") == {"voci": 1, "ereditate": 0, "altrui": 0}
