@@ -177,6 +177,7 @@ python3 -m motore.configura --controlla
 **Se usi il bot Telegram**, aggiorna anche la sua cartella, che contiene copie dei file del plugin: rilancia
 `python3 -m motore.configura`, premi **Invio** su tutte le domande e poi
 [riavvia il bot](funzioni/bot-telegram.md#avvio-automatico). Finché non lo fai, il controllo lo segna «manca».
+Su Windows usa PowerShell aperto come amministratore: vedi [Aggiornamento Windows](funzioni/bot-telegram.md#aggiornamento-windows).
 
 ### Dalla 0.5.1
 
