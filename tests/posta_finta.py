@@ -97,23 +97,30 @@ class ServerImap:
         self.separatore = "/"
         contesto = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         contesto.load_cert_chain(*certificato_e_chiave)
-        self._ascolta = socket.create_server(("127.0.0.1", 0))
-        self.porta = self._ascolta.getsockname()[1]
+        principale = socket.create_server(("127.0.0.1", 0))
+        self.porta = principale.getsockname()[1]
         self._contesto = contesto
-        threading.Thread(target=self._accetta, daemon=True).start()
+        self._prese = [principale]
+        try:  # «localhost» è prima ::1: se lì non risponde nessuno, Windows perde circa due secondi a ogni connessione
+            self._prese.append(socket.create_server(("::1", self.porta), family=socket.AF_INET6))
+        except OSError:
+            pass
+        for ascolta in self._prese:
+            threading.Thread(target=self._accetta, args=(ascolta,), daemon=True).start()
 
     def __getitem__(self, nome: str) -> CartellaFinta:
         return self.cartelle.setdefault(nome, CartellaFinta())
 
     def chiudi(self) -> None:
-        self._ascolta.close()
+        for ascolta in self._prese:
+            ascolta.close()
 
     close = chiudi
 
-    def _accetta(self) -> None:
+    def _accetta(self, ascolta: socket.socket) -> None:
         while True:
             try:
-                presa, _ = self._ascolta.accept()
+                presa, _ = ascolta.accept()
             except OSError:
                 return
             threading.Thread(target=self._sessione, args=(presa,), daemon=True).start()
