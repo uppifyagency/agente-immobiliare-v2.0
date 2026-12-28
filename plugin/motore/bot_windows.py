@@ -121,10 +121,16 @@ def pit_pronto():
         return False
 
 
-def togli_copie():
+def copie_presenti():
+    """Le due copie, e quelle provvisorie di una scrittura interrotta."""
     from .portali import segreti
-    for nome in segreti.COPIE:
-        segreti.copia(nome).unlink(missing_ok=True)
+    copie = [segreti.copia(nome) for nome in segreti.COPIE]
+    return [c for c in copie if c.exists()] + list(copie[0].parent.glob("autonomo-*.tmp"))
+
+
+def togli_copie():
+    for file in copie_presenti():
+        file.unlink(missing_ok=True)
 
 
 def _scrivi_riservato(file, dati):
@@ -143,7 +149,7 @@ $acl.SetAccessRuleProtection($true, $false)
 $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid, 'FullControl', 'Allow'))
 [IO.File]::SetAccessControl($env:BOT_FILE_TEMP, $acl)
 """
-    with tempfile.NamedTemporaryFile(dir=file.parent, delete=False) as tmp:
+    with tempfile.NamedTemporaryFile(dir=file.parent, prefix="autonomo-", suffix=".tmp", delete=False) as tmp:
         percorso = Path(tmp.name)
     try:
         subprocess.run(["powershell.exe", "-NoProfile", "-Command", script], check=True,

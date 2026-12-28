@@ -53,6 +53,7 @@ def mondo(monkeypatch, tmp_path):
     monkeypatch.setattr(configura.browser, "stato_ponte",
                         lambda: {"ponte": "funziona", "script_utente": "acceso", "chrome": "158"})
     monkeypatch.setattr(configura.tavolare, "salvato", lambda: "")
+    monkeypatch.setattr(bot, "resta_installato", lambda: False)  # mai il bot vero di questo computer
     installazioni = []
     ponte = types.SimpleNamespace(installa=lambda: installazioni.append(1) or ([] if len(installazioni) > 1 else ["host"]))
     monkeypatch.setitem(sys.modules, "installa_ponte", ponte)
@@ -332,6 +333,13 @@ def test_rispondere_no_al_bot_toglie_l_avvio_automatico(con_telegram, monkeypatc
     # nome, zone, lavoro, consegne, location, portali, ufficio, bot no, archivio
     configura.configura(Risposte("", "", "", "", "", "", "", "n", ""))
     assert tolti == [1] and agenzia.carica().telegram is None
+
+    # La prima volta senza permessi: l'attività è rimasta. Rilanciata, riprova anche se in agenzia.toml il bot non c'è più.
+    resta = [True, False]
+    monkeypatch.setattr(bot, "resta_installato", lambda: resta.pop(0))
+    domande = Risposte("", "", "", "", "", "", "", "", "")
+    configura.configura(domande)
+    assert tolti == [1, 1] and "Bot: avvio automatico tolto" in domande.messaggi
 
 
 def test_passo_telegram_con_un_token_salvato_che_non_va_lo_richiede(con_telegram):

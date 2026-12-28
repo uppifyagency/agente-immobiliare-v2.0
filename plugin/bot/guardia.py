@@ -112,7 +112,7 @@ CANCELLA_OVUNQUE = re.compile(
 )
 TOKEN = re.compile(
     r"telegram_bot_token|telegram-token|delera-pit|(telegram|delera)-autonomo|agente-immobiliare-ponte|\bbot_windows\b|\bleggi_(pit|token)\b|"
-    r"\b_dpapi\b|\bprotecteddata\b|crypt(un)?protectdata|\bnome_segreto\b|da_configurazione[\s\S]{0,400}(\.token\b|__dict__|\bvars\(|asdict)|"
+    r"\b_dpapi\b|\bprotecteddata\b|crypt(un)?protectdata|\bnome_segreto\b|da_configurazione[\s\S]{0,400}(token|__dict__|\bvars\(|as(dict|tuple)\b)|\bmotore\b[\s\S]{0,400}\bsegreti\b[\s\S]{0,400}\bleggi\b|"
     r"archivio-ics-|segreto_calendario|segreto_casella|\bsegreti\.leggi\b|"
     r"\bprintenv\b|(^|[;&|\n]\s*)(env|set)\s*($|[;&|>\n])|"
     r"\b(get-childitem|gci|dir|ls)\s+env:|\[environment\]::getenvironmentvariable|"

@@ -377,6 +377,15 @@ def avvio_installato(piattaforma: str = sys.platform, etichetta: str = ETICHETTA
     return False
 
 
+def resta_installato(piattaforma: str = sys.platform) -> bool:
+    """C'è ancora l'avvio automatico, o su Windows una copia dei segreti: anche dopo una rimozione rimasta a metà."""
+    if piattaforma == "win32":
+        from .bot_windows import copie_presenti
+        if copie_presenti():
+            return True
+    return avvio_installato(piattaforma)
+
+
 def installa_avvio(a: agenzia.Agenzia, piattaforma: str = sys.platform, etichetta: str = ETICHETTA,
                    cartella_agenti: Path | None = None) -> str:
     """Installa l'avvio automatico; lo ricarica solo se è cambiato o non è caricato. Torna cosa ha fatto."""
@@ -402,7 +411,7 @@ def installa_avvio(a: agenzia.Agenzia, piattaforma: str = sys.platform, etichett
             r = _esegui(["powershell.exe", "-NoProfile", "-Command", comando_attivita(a)])
             if r.returncode != 0:
                 raise ErroreBot(f"Register-ScheduledTask non riuscito: {(r.stderr or r.stdout).strip()}")
-        except (OSError, ErroreBot):
+        except BaseException:
             if not prima:
                 bot_windows.togli_copie()
             raise

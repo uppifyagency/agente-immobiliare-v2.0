@@ -50,7 +50,8 @@ Alla fine stampa una tabella: voce, esito, dettaglio, cosa fare.
 ## I segreti
 
 Il PIT di Delera, il token del bot, gli indirizzi segreti dei calendari e le password delle caselle si scrivono senza che compaiano sullo schermo. La configurazione li salva cifrati
-per l'utente del computer: Portachiavi su macOS, DPAPI su Windows. Non li scrive in `agenzia.toml`. Vedi
+per l'utente del computer: Portachiavi su macOS, DPAPI su Windows. Se accetti l'avvio automatico del bot su Windows, del PIT e del token Telegram salva anche
+[una copia per il bot](../sicurezza.md#le-copie-per-il-bot-su-windows). Non li scrive in `agenzia.toml`. Vedi
 [Sicurezza e dati](../sicurezza.md).
 
 ## Rilanciarla

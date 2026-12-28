@@ -158,8 +158,7 @@ foreach ($passo in 'persona', 'cambia', 'rimetti', 'togli') {
         chiedi_al_bot("Il bot, prima del riavvio")
         ps(f"Remove-Item {ESITO} -ErrorAction SilentlyContinue")
         docker("restart", "-t", "5", NOME)
-        dopo = mostra("Dopo il riavvio l'attività parte da sola, e nessuno è entrato", aspetta(ESITO, 25))
-        dopo = dopo or chiedi_al_bot("Dopo il riavvio, attività lanciata a mano")
+        dopo = mostra("Dopo il riavvio l'attività parte da sola, e nessuno è entrato", aspetta(ESITO, 60))
         passo("cambia", "La persona cambia il PIT")
         docker("restart", "-t", "5", NOME)
         nuovo = chiedi_al_bot("Dopo un altro riavvio, con il PIT nuovo che Delera rifiuta")
@@ -168,6 +167,7 @@ foreach ($passo in 'persona', 'cambia', 'rimetti', 'togli') {
         vecchia = chiedi_al_bot("Dopo un altro riavvio, con la copia vecchia")
         tolto = passo("togli", "La persona toglie il bot")
         attesi = {
+            "l'attività parte da sola": bool(dopo),
             "Delera risponde dopo il riavvio": dopo.get(CRM) == "Agenzia di Prova",
             "il PIT nuovo vale subito": "401" in nuovo.get(CRM, ""),
             "la copia vecchia non si usa": "PIT precedente" in vecchia.get(CRM, ""),

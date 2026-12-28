@@ -586,9 +586,9 @@ def configura(domande: Domande) -> list[Voce]:
         domande.di("Ponte con Chrome: " + ("installato" if cambiati else "già installato"))
     if scritta.telegram:
         installa_bot(domande, scritta)
-    elif sez("telegram"):  # con l'avvio automatico spariscono anche le copie dei segreti per il bot
+    elif sez("telegram") or bot.resta_installato():  # con l'avvio automatico spariscono anche le copie dei segreti per il bot
         bot.togli_avvio()
-        domande.di("Bot: avvio automatico ancora installato, rilancia la configurazione come amministratore" if bot.avvio_installato()
+        domande.di("Bot: avvio automatico ancora installato, rilancia la configurazione come amministratore" if bot.resta_installato()
                    else "Bot: avvio automatico tolto")
     dopo_archivio(domande, prima, scritta)
     return controlla()

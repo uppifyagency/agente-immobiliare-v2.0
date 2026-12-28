@@ -219,7 +219,7 @@ La configurazione sta in [`agenzia.toml`](docs/agenzia-toml.md), i segreti nella
 
 | Regola | Come la fa rispettare il codice |
 |---|---|
-| I segreti non stanno in chiaro | PIT di Delera, token del Tavolare, token del bot, indirizzi dei calendari e password delle caselle sono cifrati per l'utente del computer: Portachiavi su macOS, DPAPI su Windows. Mai in `agenzia.toml`, in un file `.env` o in chat. |
+| I segreti non stanno in chiaro | PIT di Delera, token del Tavolare, token del bot, indirizzi dei calendari e password delle caselle sono cifrati per l'utente del computer: Portachiavi su macOS, DPAPI su Windows. Per il bot, Windows tiene due [copie leggibili senza desktop](docs/sicurezza.md#le-copie-per-il-bot-su-windows). Mai in `agenzia.toml`, in un file `.env` o in chat. |
 | Gli annunci non si salvano da soli | Una guardia nella pagina blocca i clic di script su Salva e gli invii del modulo. Il clic finale è di una persona. |
 | Il bot chiede prima di eliminare o scrivere a un cliente | La guardia nega i comandi pericolosi. Per le eliminazioni e i messaggi a chi sta fuori dall'agenzia chiede la spunta alle persone ammesse. |
 | I portali si leggono senza account | L'agente non chiede credenziali, non aggira CAPTCHA e si ferma al primo blocco. |

@@ -151,6 +151,21 @@ def test_se_l_attivita_non_si_registra_le_copie_nuove_spariscono(cassaforte, mon
     assert segreti.copia("delera-pit").exists() is c_era and segreti.copia(bot.NOME_SEGRETO).exists() is c_era
 
 
+def test_una_scrittura_interrotta_o_scaduta_non_lascia_copie(cassaforte, monkeypatch, tmp_path):
+    segreti.salva(bot.NOME_SEGRETO, "finto")
+    segreti.salva("delera-pit", "finto")
+    (tmp_path / "autonomo-xyz.tmp").write_bytes(b"cifrato")
+
+    def scade(argv, **k):
+        raise subprocess.TimeoutExpired(argv, 120)
+    monkeypatch.setattr(bot, "avvio_installato", lambda piattaforma: False)
+    monkeypatch.setattr(bot, "_esegui", scade)
+    assert bot.resta_installato("win32")
+    with pytest.raises(subprocess.TimeoutExpired):
+        bot.installa_avvio(con_bot(monkeypatch, tmp_path), "win32")
+    assert not bot.resta_installato("win32") and not list(tmp_path.glob("*autonomo*"))
+
+
 def test_il_pit_non_esce_stampando_l_oggetto():
     assert "finto" not in repr(delera.Delera("finto", "locprova123"))
 
