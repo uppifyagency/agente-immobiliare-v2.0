@@ -1,0 +1,1196 @@
+{
+  "portale": "wikicasa",
+  "descrizione": "Portale nazionale di annunci; permette di escludere aste e nude proprietà.",
+  "url_base_ricerca": "https://www.wikicasa.it/vendita-case/<comune>/",
+  "come_si_applicano": "misto: /<contratto>-<tipologia>/<comune>/[<zona>/][vista-mare/] nel percorso, filtri del pannello in query string (PrezzoMinimo, Ascensore=true...), ?p= per la pagina; con mappa_area il luogo diventa /ricerca/ e il poligono va in ?Poligono=",
+  "fonte_catalogo": "pannello 'Filtri' (attributi data-cy) e menu Ordina provati al clic (archivio delle prove); zone e SEO da __NUXT_DATA__ pinia.seoFilterStoreId",
+  "filtri": [
+    {
+      "chiave": "contratto",
+      "etichetta": "Contratto",
+      "gruppo": "contratto",
+      "parametro": "<contratto>-<tipologia>",
+      "posizione": "percorso",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "vendita",
+          "etichetta": "Vendita (predefinito)"
+        },
+        {
+          "valore": "affitto",
+          "etichetta": "Affitto"
+        },
+        {
+          "valore": "asta",
+          "etichetta": "Asta"
+        }
+      ],
+      "esempio": "https://www.wikicasa.it/affitto-case/<comune>/",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) contract-tab-rent -> /affitto-case/<comune>/, contract-tab-auction -> /asta-case/<comune>/ [prova_mappa \"affitto\" <comune> vendita: totale più basso; \"asta\" <comune> vendita: totale più basso; \"vendita\" <comune> vendita: totale più alto]",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "affitto",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "asta",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "vendita",
+          "attesa": "diverso",
+          "base_contratto": "affitto"
+        }
+      ]
+    },
+    {
+      "chiave": "tipologia",
+      "etichetta": "Tipologia",
+      "gruppo": "tipologia",
+      "parametro": "<contratto>-<tipologia>",
+      "posizione": "percorso",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "case",
+          "etichetta": "Case - Qualsiasi (predefinita)"
+        },
+        {
+          "valore": "appartamenti",
+          "etichetta": "Appartamenti"
+        },
+        {
+          "valore": "ville",
+          "etichetta": "Ville"
+        },
+        {
+          "valore": "ville-a-schiera",
+          "etichetta": "Ville a schiera"
+        },
+        {
+          "valore": "ville-bifamiliari",
+          "etichetta": "Ville bifamiliari"
+        },
+        {
+          "valore": "attici",
+          "etichetta": "Attici"
+        },
+        {
+          "valore": "case-indipendenti",
+          "etichetta": "Case indipendenti"
+        },
+        {
+          "valore": "rustici",
+          "etichetta": "Rustici"
+        },
+        {
+          "valore": "loft",
+          "etichetta": "Loft"
+        },
+        {
+          "valore": "monolocali",
+          "etichetta": "Monolocali"
+        },
+        {
+          "valore": "bilocali",
+          "etichetta": "Bilocali"
+        },
+        {
+          "valore": "trilocali",
+          "etichetta": "Trilocali"
+        },
+        {
+          "valore": "quadrilocali",
+          "etichetta": "Quadrilocali"
+        },
+        {
+          "valore": "nuove-costruzioni",
+          "etichetta": "Nuove costruzioni"
+        },
+        {
+          "valore": "box",
+          "etichetta": "Box e garage"
+        },
+        {
+          "valore": "palazzi",
+          "etichetta": "Palazzi"
+        },
+        {
+          "valore": "commerciale",
+          "etichetta": "Commerciale - Qualsiasi"
+        },
+        {
+          "valore": "uffici",
+          "etichetta": "Uffici"
+        },
+        {
+          "valore": "negozi",
+          "etichetta": "Negozi"
+        },
+        {
+          "valore": "terreni",
+          "etichetta": "Terreni - Qualsiasi"
+        }
+      ],
+      "esempio": "https://www.wikicasa.it/vendita-appartamenti/<comune>/",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) una tipologia -> /vendita-<slug>/<comune>/; più tipologie -> ?listingTypologyID=<id> ripetuto (non usato dal client); slug HAR voce 0 link 'Tipologie' [prova_mappa \"appartamenti\" <comune> vendita: totale più basso; \"ville\" <comune> vendita: totale più basso; \"ville-a-schiera\" <comune> vendita: totale più basso; \"ville-bifamiliari\" <comune> vendita: totale più basso; \"attici\" <comune> vendita: totale più basso; \"case-indipendenti\" <comune> vendita: totale più basso; \"rustici\" <comune> vendita: totale più basso; \"loft\" Milano vendita: totale più basso; \"monolocali\" <comune> vendita: totale più basso; \"bilocali\" <comune> vendita: totale più basso; \"trilocali\" <comune> vendita: totale più basso; \"quadrilocali\" <comune> vendita: totale più basso; \"nuove-costruzioni\" <comune> vendita: totale più basso; \"box\" <comune> vendita: totale più basso; \"palazzi\" <comune> vendita: totale più basso; \"commerciale\" <comune> vendita: totale più basso; \"uffici\" <comune> vendita: totale più basso; \"negozi\" <comune> vendita: totale più basso; \"terreni\" <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "appartamenti",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "ville",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "ville-a-schiera",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "ville-bifamiliari",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "attici",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "case-indipendenti",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "rustici",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "loft",
+          "attesa": "diverso",
+          "comune": "Milano"
+        },
+        {
+          "valore": "monolocali",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "bilocali",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "trilocali",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "quadrilocali",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "nuove-costruzioni",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "box",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "palazzi",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "commerciale",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "uffici",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "negozi",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "terreni",
+          "attesa": "diverso"
+        }
+      ]
+    },
+    {
+      "chiave": "comune",
+      "etichetta": "Comune (o provincia-<sigla>)",
+      "gruppo": "luogo",
+      "parametro": "<comune>",
+      "posizione": "percorso",
+      "tipo": "testo",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/",
+      "evidenza": "HAR voce 0 URL /vendita-case/<comune>/, breadcrumb /vendita-case/provincia-bo/ [prova_mappa \"<altro comune>\" <comune> vendita: totale più basso; la provincia: totale più alto]",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "Imola",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "provincia-bo",
+          "attesa": "diverso"
+        }
+      ]
+    },
+    {
+      "chiave": "zona",
+      "etichetta": "Zona di <comune>",
+      "gruppo": "luogo",
+      "parametro": "<comune>/<zona>",
+      "posizione": "percorso",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "zona-navile",
+          "etichetta": "zona-navile"
+        },
+        {
+          "valore": "zona-savena",
+          "etichetta": "zona-savena"
+        },
+        {
+          "valore": "zona-santo-stefano",
+          "etichetta": "zona-santo-stefano"
+        },
+        {
+          "valore": "zona-porto-saragozza",
+          "etichetta": "zona-porto-saragozza"
+        },
+        {
+          "valore": "zona-san-donato-san-vitale",
+          "etichetta": "zona-san-donato-san-vitale"
+        },
+        {
+          "valore": "zona-borgo-panigale-reno",
+          "etichetta": "zona-borgo-panigale-reno"
+        }
+      ],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/zona-porto-saragozza/",
+      "evidenza": "HAR voce 0 blocco 'Scegli una zona' (data-cy zones) con link /vendita-case/<comune>/zona-.../ [prova_mappa con la zona di un altro comune: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": "zona-porto-saragozza",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "mappa_area",
+      "etichetta": "Disegna su mappa (poligono lon,lat;...)",
+      "gruppo": "luogo",
+      "parametro": "Poligono",
+      "posizione": "query",
+      "tipo": "testo",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/ricerca/?Poligono=11.32,44.51;11.37,44.51;11.37,44.48;11.32,44.48;11.32,44.51",
+      "evidenza": "archivio delle prove 'Disegna su mappa', 4 vertici, Conferma -> /vendita-case/ricerca/?Poligono=lon,lat;... [prova_mappa con un'area in un altro comune: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": "11.32,44.51;11.37,44.51;11.37,44.48;11.32,44.48;11.32,44.51",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "prezzo_min",
+      "etichetta": "Prezzo min (€)",
+      "gruppo": "prezzo",
+      "parametro": "PrezzoMinimo",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?PrezzoMinimo=100000",
+      "evidenza": "pannello 'Filtri' (archivio delle prove, campo min-price) -> ?PrezzoMinimo=100000 [prova_mappa 100000 <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": 100000,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "prezzo_max",
+      "etichetta": "Prezzo max (€)",
+      "gruppo": "prezzo",
+      "parametro": "PrezzoMassimo",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?PrezzoMassimo=300000",
+      "evidenza": "pannello 'Filtri' (archivio delle prove, campo max-price) -> ?PrezzoMassimo=300000 [prova_mappa 200000 <comune> vendita: totale più basso; 700 <comune> affitto: totale più basso]",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": 200000,
+          "attesa": "meno"
+        },
+        {
+          "valore": 700,
+          "attesa": "meno",
+          "contratto": "affitto"
+        }
+      ]
+    },
+    {
+      "chiave": "mq_min",
+      "etichetta": "Superficie min (m2)",
+      "gruppo": "superficie",
+      "parametro": "SuperficieMinima",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?SuperficieMinima=60",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?SuperficieMinima=60 [prova_mappa 80 <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": 80,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "mq_max",
+      "etichetta": "Superficie max (m2)",
+      "gruppo": "superficie",
+      "parametro": "SuperficieMassima",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?SuperficieMassima=120",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?SuperficieMassima=120 [prova_mappa 80 <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": 80,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "locali_min",
+      "etichetta": "Locali min",
+      "gruppo": "locali",
+      "parametro": "NumeroMinimoLocali",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?NumeroMinimoLocali=2",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?NumeroMinimoLocali=2 [prova_mappa 3 <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": 3,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "locali_max",
+      "etichetta": "Locali max",
+      "gruppo": "locali",
+      "parametro": "NumeroMassimoLocali",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?NumeroMassimoLocali=4",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?NumeroMassimoLocali=4 [prova_mappa 2 <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": 2,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "bagni_min",
+      "etichetta": "Bagni min",
+      "gruppo": "bagni",
+      "parametro": "NumeroMinimoBagni",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?NumeroMinimoBagni=1",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?NumeroMinimoBagni=1 [prova_mappa 2 <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": 2,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "bagni_max",
+      "etichetta": "Bagni max",
+      "gruppo": "bagni",
+      "parametro": "NumeroMassimoBagni",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?NumeroMassimoBagni=2",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?NumeroMassimoBagni=2 [prova_mappa 1 <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": 1,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "escludi_aste",
+      "etichetta": "Escludi aste",
+      "gruppo": "contratto",
+      "parametro": "EscludiAste",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?EscludiAste=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?EscludiAste=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "nuda_proprieta",
+      "etichetta": "Solo nuda proprietà",
+      "gruppo": "contratto",
+      "parametro": "SoloNudaProprieta",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?SoloNudaProprieta=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?SoloNudaProprieta=true [prova_mappa true Milano vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno",
+        "comune": "Milano"
+      }
+    },
+    {
+      "chiave": "escludi_nuda_proprieta",
+      "etichetta": "Escludi nuda proprietà",
+      "gruppo": "contratto",
+      "parametro": "EscludiNudaProprieta",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?EscludiNudaProprieta=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?EscludiNudaProprieta=true [prova_mappa true Milano vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno",
+        "comune": "Milano"
+      }
+    },
+    {
+      "chiave": "parola_chiave",
+      "etichetta": "Parole chiave",
+      "gruppo": "testo",
+      "parametro": "ParoleChiave",
+      "posizione": "query",
+      "tipo": "testo",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?ParoleChiave=caminetto",
+      "evidenza": "pannello 'Filtri' (archivio delle prove, chips-input-field + Invio) -> ?ParoleChiave=caminetto [prova_mappa \"caminetto\" <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": "caminetto",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "con_video",
+      "etichetta": "Video",
+      "gruppo": "media",
+      "parametro": "Media",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Media=VIDEO",
+      "evidenza": "pannello 'Filtri' (archivio delle prove, media-filter-video) -> ?Media=VIDEO [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "con_virtual_tour",
+      "etichetta": "3D Tour",
+      "gruppo": "media",
+      "parametro": "Media",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Media=VIRTUAL_TOUR",
+      "evidenza": "pannello 'Filtri' (archivio delle prove, media-filter-virtual-tour) -> ?Media=VIRTUAL_TOUR [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "tour_matterport",
+      "etichetta": "3D Tour Matterport",
+      "gruppo": "media",
+      "parametro": "Media",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Media=MATTERPORT_TOUR",
+      "evidenza": "pannello 'Filtri' (archivio delle prove, media-filter-matterport-tour) -> ?Media=MATTERPORT_TOUR [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "stato_immobile",
+      "etichetta": "Stato immobile",
+      "gruppo": "stato",
+      "parametro": "StatoImmobile",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "5",
+          "etichetta": "Nuovo/In costruzione"
+        },
+        {
+          "valore": "1",
+          "etichetta": "Ottimo/Ristrutturato"
+        },
+        {
+          "valore": "3",
+          "etichetta": "Buono/Abitabile"
+        },
+        {
+          "valore": "2",
+          "etichetta": "Da ristrutturare"
+        }
+      ],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?StatoImmobile=2",
+      "evidenza": "pannello 'Filtri' (archivio delle prove, scelta singola) -> ?StatoImmobile=2 [prova_mappa \"1\" <comune> vendita: totale più basso; \"3\" <comune> vendita: totale più basso; \"2\" <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "1",
+          "attesa": "meno"
+        },
+        {
+          "valore": "3",
+          "attesa": "meno"
+        },
+        {
+          "valore": "2",
+          "attesa": "meno"
+        }
+      ]
+    },
+    {
+      "chiave": "nuova_costruzione",
+      "etichetta": "Nuovo/In costruzione",
+      "gruppo": "stato",
+      "parametro": "StatoImmobile",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?StatoImmobile=5",
+      "evidenza": "pannello 'Filtri' (archivio delle prove, property-condition-Nuovo/In costruzione) -> ?StatoImmobile=5 [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "classe_energetica",
+      "etichetta": "Classe energetica",
+      "gruppo": "energia",
+      "parametro": "ClasseEnergetica",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "1",
+          "etichetta": "Alta"
+        },
+        {
+          "valore": "2",
+          "etichetta": "Media"
+        },
+        {
+          "valore": "3",
+          "etichetta": "Bassa"
+        }
+      ],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?ClasseEnergetica=1",
+      "evidenza": "pannello 'Filtri' (archivio delle prove, energy-class-alta/media/bassa) -> ?ClasseEnergetica=1 [prova_mappa \"1\" <comune> vendita: totale più basso; \"2\" <comune> vendita: totale più basso; \"3\" <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "1",
+          "attesa": "meno"
+        },
+        {
+          "valore": "2",
+          "attesa": "meno"
+        },
+        {
+          "valore": "3",
+          "attesa": "meno"
+        }
+      ]
+    },
+    {
+      "chiave": "piano",
+      "etichetta": "Piano",
+      "gruppo": "piano",
+      "parametro": "Piano",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "1",
+          "etichetta": "Terra"
+        },
+        {
+          "valore": "2",
+          "etichetta": "Intermedio"
+        },
+        {
+          "valore": "3",
+          "etichetta": "Ultimo"
+        }
+      ],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Piano=1",
+      "evidenza": "pannello 'Filtri' (archivio delle prove, floor-type-terra/intermedio/ultimo) -> ?Piano=1 [prova_mappa \"1\" <comune> vendita: totale più basso; \"2\" <comune> vendita: totale più basso; \"3\" <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "1",
+          "attesa": "meno"
+        },
+        {
+          "valore": "2",
+          "attesa": "meno"
+        },
+        {
+          "valore": "3",
+          "attesa": "meno"
+        }
+      ]
+    },
+    {
+      "chiave": "ascensore",
+      "etichetta": "Ascensore",
+      "gruppo": "caratteristiche",
+      "parametro": "Ascensore",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Ascensore=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Ascensore=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "giardino",
+      "etichetta": "Giardino privato",
+      "gruppo": "caratteristiche",
+      "parametro": "GiardinoPrivato",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?GiardinoPrivato=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?GiardinoPrivato=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "giardino_condominiale",
+      "etichetta": "Giardino condominiale",
+      "gruppo": "caratteristiche",
+      "parametro": "GiardinoPubblico",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?GiardinoPubblico=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?GiardinoPubblico=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "aria_condizionata",
+      "etichetta": "Aria condizionata",
+      "gruppo": "caratteristiche",
+      "parametro": "AriaCondizionata",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?AriaCondizionata=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?AriaCondizionata=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "balcone",
+      "etichetta": "Balcone",
+      "gruppo": "caratteristiche",
+      "parametro": "Balcone",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Balcone=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Balcone=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "cantina",
+      "etichetta": "Cantina",
+      "gruppo": "caratteristiche",
+      "parametro": "Cantina",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Cantina=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Cantina=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "box_auto",
+      "etichetta": "Box",
+      "gruppo": "caratteristiche",
+      "parametro": "Box",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Box=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Box=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "arredato",
+      "etichetta": "Arredato",
+      "gruppo": "caratteristiche",
+      "parametro": "Arredato",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Arredato=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Arredato=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "terrazzo",
+      "etichetta": "Terrazzo",
+      "gruppo": "caratteristiche",
+      "parametro": "Terrazzo",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Terrazzo=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Terrazzo=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "posto_auto",
+      "etichetta": "Posto auto",
+      "gruppo": "caratteristiche",
+      "parametro": "PostoAuto",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?PostoAuto=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?PostoAuto=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "piscina_condominiale",
+      "etichetta": "Piscina condominiale",
+      "gruppo": "caratteristiche",
+      "parametro": "PiscinaCondominiale",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?PiscinaCondominiale=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove; zero a <comune>) -> ?PiscinaCondominiale=true [prova_mappa true Milano vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno",
+        "comune": "Milano"
+      }
+    },
+    {
+      "chiave": "piscina",
+      "etichetta": "Piscina",
+      "gruppo": "caratteristiche",
+      "parametro": "PiscinaPrivata",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?PiscinaPrivata=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove; zero a <comune>) -> ?PiscinaPrivata=true [prova_mappa true Milano vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno",
+        "comune": "Milano"
+      }
+    },
+    {
+      "chiave": "ribassato",
+      "etichetta": "Sconto",
+      "gruppo": "altri",
+      "parametro": "Sconto",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Sconto=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Sconto=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "lusso",
+      "etichetta": "Lusso",
+      "gruppo": "altri",
+      "parametro": "Lusso",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Lusso=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove; zero a <comune>) -> ?Lusso=true [prova_mappa true Milano vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno",
+        "comune": "Milano"
+      }
+    },
+    {
+      "chiave": "vicino_scuola",
+      "etichetta": "Vicino a: scuola",
+      "gruppo": "vicino",
+      "parametro": "Istruzione",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Istruzione=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Istruzione=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "vicino_supermercato",
+      "etichetta": "Vicino a: supermercato",
+      "gruppo": "vicino",
+      "parametro": "Supermercati",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Supermercati=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Supermercati=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "vicino_ricarica",
+      "etichetta": "Vicino a: stazione di ricarica",
+      "gruppo": "vicino",
+      "parametro": "Ricarica",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Ricarica=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Ricarica=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "vicino_farmacia",
+      "etichetta": "Vicino a: farmacia",
+      "gruppo": "vicino",
+      "parametro": "Farmacie",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Farmacie=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Farmacie=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "vicino_ospedale",
+      "etichetta": "Vicino a: ospedale",
+      "gruppo": "vicino",
+      "parametro": "Ospedali",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Ospedali=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Ospedali=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "vicino_ufficio_postale",
+      "etichetta": "Vicino a: ufficio postale",
+      "gruppo": "vicino",
+      "parametro": "UfficioPostale",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?UfficioPostale=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?UfficioPostale=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "vicino_banca",
+      "etichetta": "Vicino a: banca",
+      "gruppo": "vicino",
+      "parametro": "Banche",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Banche=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Banche=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "vicino_trasporti",
+      "etichetta": "Vicino a: trasporto pubblico",
+      "gruppo": "vicino",
+      "parametro": "Trasporti",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Trasporti=true",
+      "evidenza": "pannello 'Filtri' (archivio delle prove) -> ?Trasporti=true [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "vista_mare",
+      "etichetta": "Vista mare (pagina SEO)",
+      "gruppo": "caratteristiche",
+      "parametro": "vista-mare",
+      "posizione": "percorso",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/vista-mare/",
+      "evidenza": "HAR voce 0 seoFilters SEA_VIEW -> /vista-mare/; etichetta seo-filter-SEA_VIEW nella pagina; nessun controllo nel pannello [prova_mappa true <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "ordinamento",
+      "etichetta": "Ordina",
+      "gruppo": "ordinamento",
+      "parametro": "Ordinamento",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "0",
+          "etichetta": "Più rilevanti (predefinito)"
+        },
+        {
+          "valore": "1",
+          "etichetta": "Più costosi"
+        },
+        {
+          "valore": "2",
+          "etichetta": "Più economici"
+        },
+        {
+          "valore": "3",
+          "etichetta": "Più grandi"
+        },
+        {
+          "valore": "4",
+          "etichetta": "Più piccoli"
+        },
+        {
+          "valore": "5",
+          "etichetta": "Più recenti"
+        },
+        {
+          "valore": "6",
+          "etichetta": "Meno recenti"
+        },
+        {
+          "valore": "7",
+          "etichetta": "Più cari €/mq"
+        },
+        {
+          "valore": "8",
+          "etichetta": "Meno cari €/mq"
+        }
+      ],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?Ordinamento=1",
+      "evidenza": "archivio delle prove: menu Ordina -> ?Ordinamento=1,3..8; 'Più economici' -> pagina SEO /economiche/; ?Ordinamento=2 non ordina (prova_mappa: prezzi non crescenti): il client usa il segmento economiche/ come l'interfaccia. Anche /economiche/ non è in ordine stretto di prezzo (un prezzo più basso compare dopo uno più alto; non per prezzo originale né per €/mq): l'ordine del portale ha un'anomalia [prova_mappa \"1\" <comune> vendita: stesso totale; \"2\" <comune> vendita: stesso totale; \"3\" <comune> vendita: stesso totale; \"4\" <comune> vendita: stesso totale; \"5\" <comune> vendita: stesso totale; \"6\" <comune> vendita: stesso totale; \"7\" <comune> vendita: stesso totale; \"8\" <comune> vendita: stesso totale]",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "1",
+          "attesa": "ordine_desc"
+        },
+        {
+          "valore": "2",
+          "attesa": "ordine_diverso"
+        },
+        {
+          "valore": "3",
+          "attesa": "ordine_diverso"
+        },
+        {
+          "valore": "4",
+          "attesa": "ordine_diverso"
+        },
+        {
+          "valore": "5",
+          "attesa": "ordine_diverso"
+        },
+        {
+          "valore": "6",
+          "attesa": "ordine_diverso"
+        },
+        {
+          "valore": "7",
+          "attesa": "ordine_diverso"
+        },
+        {
+          "valore": "8",
+          "attesa": "ordine_diverso"
+        }
+      ]
+    },
+    {
+      "chiave": "pagina",
+      "etichetta": "Pagina",
+      "gruppo": "pagina",
+      "parametro": "p",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.wikicasa.it/vendita-case/<comune>/?p=2",
+      "evidenza": "HAR voce 0 link ?p=2 e seguenti, 25 annunci per pagina [prova_mappa 2 <comune> vendita: totale più basso]",
+      "verifica": "live",
+      "prova": {
+        "valore": 2,
+        "attesa": "pagina"
+      }
+    }
+  ],
+  "non_trovati": [],
+  "note": "Le pagine SEO (prezzo-fino-a-N, con-ascensore, con-doppi-servizi, ristrutturate, economiche...) sono sostituite dai parametri del pannello, che si combinano tra loro: prezzo_max_affitto, economiche (= Ordinamento=2) e provincia (comune='provincia-bo') tolte come voci a sé. Prezzi, superfici, locali e bagni sono campi liberi (interi). Media, StatoImmobile, ClasseEnergetica e Piano sono a scelta singola: due chiavi sullo stesso parametro danno ValueError. Più tipologie insieme (listingTypologyID ripetuto) non sono usate. Cloudflare: serve il trasporto chrome. Ordinamento 2 (Più economici, /economiche/): il portale non ordina i prezzi in modo stretto (un prezzo più basso compare dopo uno più alto), né per prezzo originale né per euro/mq; la prova verifica che l'ordine cambi, non che sia crescente. Un agente che vuole i piu economici deve ordinare da se.",
+  "assenti": [
+    {
+      "chiave": "riscaldamento",
+      "evidenza": "nessun filtro riscaldamento. pannello 'Filtri', menu Ordina, Mappa e etichette SEO della pagina /vendita-case/<comune>/"
+    },
+    {
+      "chiave": "a_reddito",
+      "evidenza": "nessun filtro immobile a reddito. pannello 'Filtri', menu Ordina, Mappa e etichette SEO della pagina /vendita-case/<comune>/"
+    },
+    {
+      "chiave": "libero",
+      "evidenza": "nessun filtro libero/disponibile subito. pannello 'Filtri', menu Ordina, Mappa e etichette SEO della pagina /vendita-case/<comune>/"
+    },
+    {
+      "chiave": "da_privato",
+      "evidenza": "nessun filtro per tipo di inserzionista. pannello 'Filtri', menu Ordina, Mappa e etichette SEO della pagina /vendita-case/<comune>/"
+    },
+    {
+      "chiave": "pubblicato_da",
+      "evidenza": "nessun filtro per tipo di inserzionista. pannello 'Filtri', menu Ordina, Mappa e etichette SEO della pagina /vendita-case/<comune>/"
+    },
+    {
+      "chiave": "con_foto",
+      "evidenza": "nessun filtro 'con foto'. pannello 'Filtri', menu Ordina, Mappa e etichette SEO della pagina /vendita-case/<comune>/"
+    },
+    {
+      "chiave": "con_planimetria",
+      "evidenza": "nessun filtro planimetria. pannello 'Filtri', menu Ordina, Mappa e etichette SEO della pagina /vendita-case/<comune>/"
+    },
+    {
+      "chiave": "asta",
+      "evidenza": "le aste sono un contratto (tab Asta -> /asta-case/, archivio delle prove), mappate in contratto=asta; il filtro del pannello è 'Escludi aste' (escludi_aste). pannello 'Filtri', menu Ordina, Mappa e etichette SEO della pagina /vendita-case/<comune>/"
+    },
+    {
+      "chiave": "raggio",
+      "evidenza": "nessun raggio su un punto scelto: la Mappa offre 'Disegna su mappa' (mappa_area) e 'Cerca vicino a me', che usa la posizione GPS del dispositivo (non provato: chiede il permesso di geolocalizzazione). pannello 'Filtri', menu Ordina, Mappa e etichette SEO della pagina /vendita-case/<comune>/"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Controlla i dati personali di tutto quello che sta per uscire. Si attiva una volta per ogni clone:
+#   git config core.hooksPath strumenti/hook
+# git passa il nome del remoto come primo argomento e l'elenco dei rami sullo standard input.
+for python in python3 python py; do
+    if "$python" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1; then
+        exec "$python" -B strumenti/controlla_dati.py --push "$1"
+    fi
+done
+echo "Push fermato: serve Python 3.10 o più recente per controllare i dati personali." >&2
+exit 1

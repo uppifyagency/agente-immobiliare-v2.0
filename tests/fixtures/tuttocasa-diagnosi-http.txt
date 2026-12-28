@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <title>TuttoCasa | Immobili</title>
+    </head>
+    <body>
+        <header>
+            <a href="/" class="logo" title="TuttoCasa"><img src="/assets/images/logo.png" alt="TuttoCasa" title="TuttoCasa"></a>
+            <ul>
+                <li><a href="/" title="Home">Home</a></li>
+                <li ><a href="/agenzie" title="Agenzie">Agenzie</a></li>
+            </ul>
+        </header>
+<section class="search-bar index list-search">
+    <form action="/index.php" method="get">
+        <input type="hidden" name="act" value="annunci"/>
+        <input type="hidden" name="agenzia" value="no"/>
+        <input type="text" id="location" name="key" minlength="3" pattern=".{3,}" value="bologna" placeholder="Cerca per provincia, città o zona" required="required">
+        <select id="contratto" name="contratto"><option value="1" >Vendita</option><option value="2" >Affitto</option><option value="3" >Affitto vacanze</option></select>
+        <select id="tipologia" name="tipologia"><optgroup label="Residenziali"><option label="Appartamento" value="1" >Appartamento</option><option label="Attico" value="3" >Attico</option><option label="Casa indipendente" value="6" >Casa indipendente</option><option label="Villa" value="12" >Villa</option><option label="Garage/box/posto auto" value="22" >Garage/box/posto auto</option></optgroup><optgroup label="Uffici-Fondi commerciali"><option label="Ufficio" value="29" >Ufficio</option><option label="Negozio" value="36" >Negozio</option></optgroup><optgroup label="Attivita'"><option label="Bar" value="46" >Bar</option></optgroup><optgroup label="Terreni"><option label="Terreno edificabile" value="50" >Terreno edificabile</option></optgroup></select>
+        <input type="number"  name="prezzoda" placeholder="Prezzo da" title="Prezzo da">
+        <input type="number"  name="prezzoa" placeholder="Prezzo a" title="Prezzo a">
+        <input type="number"  name="mqda" placeholder="Superficie da" title="Superficie da">
+        <input type="number"  name="mqa" placeholder="Superficie a" title="Superficie a">
+        <input type="number"  name="vanida" placeholder="Vani da" title="Vani da">
+        <input type="number"  name="vania" placeholder="Vani a" title="Vani a">
+        <label>Solo <strong>Annunci di Privati</strong> <input type="checkbox" name="privati" value="1" ></label>
+        <button type="submit"><span><i class="fa fa-search"></i> Cerca</span></button>
+    </form>
+</section>
+<section class="text-center index">
+    <h2 class="main-title">Immobili <br/> <small>"bologna"</small></h2>
+    <h3 class="text-left">1.163 annunci trovati</h3>
+<div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="property-list">
+        <div class="row">
+            <figure>
+                <a href="/dettagli/6429745" title="Appartamento in vendita a Bologna (BO)">
+                    <img src="https://foto.example.org/6a4b9d7ace97.jpg" title="Appartamento in vendita a Bologna (BO)" alt="Appartamento in vendita a Bologna (BO)" class="annunci_img">
+                    <span class="rent z0e">vendita</span>
+                </a>
+            </figure>
+            <div class="property-list-detail">
+                <div class="property-title">
+                    <h5>
+                        <a href="/dettagli/6429745" title="Appartamento in vendita a Bologna (BO)">Appartamento</a>
+                        <small>Bologna (BO)</small>
+                    </h5>
+                    <h6><strong>€ 121.407</strong></h6>
+                </div>
+                <p>Casa inventata per i test, in una località di esempio. La stanza più grande è un esempio. ...</p>
+                <ul>
+                    <li>4 Vani</li>
+<li>114 M<sup>2</sup></li>
+                </ul>
+                <div>
+                    <a href="/?act=annunci&agenzia=929079" class="font1 text-uppercase" title="Agenzia Lomopevi">
+                        <span>Agenzia Lomopevi</span>
+                    </a>
+                    <a href="/dettagli/6429745" class="font1 text-uppercase" title="Appartamento in vendita a Bologna (BO)">
+                        <span>Dettagli</span>
+                    </a>
+                </div>
+                <a href="javascript:void(0);" data-id="6429745"><i class="fa fa-plus"></i></a>
+                <ul>
+                    <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 01/07/2051">01/07/2051</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="property-list">
+        <div class="row">
+            <figure>
+                <a href="/dettagli/1798171" title="Appartamento in vendita a San Lazzaro di Savena (BO)">
+                    <img src="https://foto.example.org/b816acd88823.jpg" title="Appartamento in vendita a San Lazzaro di Savena (BO)" alt="Appartamento in vendita a San Lazzaro di Savena (BO)" class="annunci_img">
+                    <span class="rent z0e">vendita</span>
+                </a>
+            </figure>
+            <div class="property-list-detail">
+                <div class="property-title">
+                    <h5>
+                        <a href="/dettagli/1798171" title="Appartamento in vendita a San Lazzaro di Savena (BO)">Appartamento</a>
+                        <small>San Lazzaro di Savena (BO)</small>
+                    </h5>
+                    <h6><strong>€ 119.037</strong></h6>
+                </div>
+                <p>Casa inventata per i test, in una località di esempio. C'è un balcone che non esiste. La c...</p>
+                <ul>
+                    <li>4 Vani</li>
+<li>130 M<sup>2</sup></li>
+                </ul>
+                <div>
+                    <a href="/?act=annunci&agenzia=844991" class="font1 text-uppercase" title="Agenzia Tomalofa">
+                        <span>Agenzia Tomalofa</span>
+                    </a>
+                    <a href="/dettagli/1798171" class="font1 text-uppercase" title="Appartamento in vendita a San Lazzaro di Savena (BO)">
+                        <span>Dettagli</span>
+                    </a>
+                </div>
+                <a href="javascript:void(0);" data-id="1798171"><i class="fa fa-plus"></i></a>
+                <ul>
+                    <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 10/07/2051">10/07/2051</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="property-list">
+        <div class="row">
+            <figure>
+                <a href="/dettagli/1549656" title="Casa indipendente in vendita a San Lazzaro di Savena (BO)">
+                    <img src="https://foto.example.org/b53df5480764.jpg" title="Casa indipendente in vendita a San Lazzaro di Savena (BO)" alt="Casa indipendente in vendita a San Lazzaro di Savena (BO)" class="annunci_img">
+                    <span class="rent z0e">vendita</span>
+                </a>
+            </figure>
+            <div class="property-list-detail">
+                <div class="property-title">
+                    <h5>
+                        <a href="/dettagli/1549656" title="Casa indipendente in vendita a San Lazzaro di Savena (BO)">Casa indipendente</a>
+                        <small>San Lazzaro di Savena (BO)</small>
+                    </h5>
+                    <h6><strong>€ 169.879</strong></h6>
+                </div>
+                <p>Casa inventata per i test, in una località di esempio. La cucina è inventata, come tutto i...</p>
+                <ul>
+                    <li>4 Vani</li>
+<li>125 M<sup>2</sup></li>
+                </ul>
+                <div>
+                    <a href="/?act=annunci&agenzia=295359" class="font1 text-uppercase" title="Agenzia Sananala">
+                        <span>Agenzia Sananala</span>
+                    </a>
+                    <a href="/dettagli/1549656" class="font1 text-uppercase" title="Casa indipendente in vendita a San Lazzaro di Savena (BO)">
+                        <span>Dettagli</span>
+                    </a>
+                </div>
+                <a href="javascript:void(0);" data-id="1549656"><i class="fa fa-plus"></i></a>
+                <ul>
+                    <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 12/03/2051">12/03/2051</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="property-list">
+        <div class="row">
+            <figure>
+                <a href="/dettagli/5887271" title="Casa indipendente in vendita a Casalecchio di Reno (BO)">
+                    <img src="https://foto.example.org/c26ca3220b06.jpg" title="Casa indipendente in vendita a Casalecchio di Reno (BO)" alt="Casa indipendente in vendita a Casalecchio di Reno (BO)" class="annunci_img">
+                    <span class="rent z0e">vendita</span>
+                </a>
+            </figure>
+            <div class="property-list-detail">
+                <div class="property-title">
+                    <h5>
+                        <a href="/dettagli/5887271" title="Casa indipendente in vendita a Casalecchio di Reno (BO)">Casa indipendente</a>
+                        <small>Casalecchio di Reno (BO)</small>
+                    </h5>
+                    <h6><strong>€ 96.068</strong></h6>
+                </div>
+                <p>Casa inventata per i test, in una località di esempio. Il palazzo è stato immaginato per q...</p>
+                <ul>
+                    <li>2 Vani</li>
+<li>107 M<sup>2</sup></li>
+                </ul>
+                <div>
+                    <a href="/?act=annunci&agenzia=306533" class="font1 text-uppercase" title="Agenzia Vitolozo">
+                        <span>Agenzia Vitolozo</span>
+                    </a>
+                    <a href="/dettagli/5887271" class="font1 text-uppercase" title="Casa indipendente in vendita a Casalecchio di Reno (BO)">
+                        <span>Dettagli</span>
+                    </a>
+                </div>
+                <a href="javascript:void(0);" data-id="5887271"><i class="fa fa-plus"></i></a>
+                <ul>
+                    <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 22/07/2051">22/07/2051</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="property-list">
+        <div class="row">
+            <figure>
+                <a href="/dettagli/3815384" title="Negozio in vendita a Castel Maggiore (BO)">
+                    <img src="https://foto.example.org/60ab0c6118f5.jpg" title="Negozio in vendita a Castel Maggiore (BO)" alt="Negozio in vendita a Castel Maggiore (BO)" class="annunci_img">
+                    <span class="rent z0e">vendita</span>
+                </a>
+            </figure>
+            <div class="property-list-detail">
+                <div class="property-title">
+                    <h5>
+                        <a href="/dettagli/3815384" title="Negozio in vendita a Castel Maggiore (BO)">Negozio</a>
+                        <small>Castel Maggiore (BO)</small>
+                    </h5>
+                    <h6><strong>€ 250.475</strong></h6>
+                </div>
+                <p>Casa inventata per i test, in una località di esempio. Le finestre danno su una piazza di ...</p>
+                <ul>
+                    <li>3 Vani</li>
+<li>49 M<sup>2</sup></li>
+                </ul>
+                <div>
+                    <a href="/?act=annunci&agenzia=614485" class="font1 text-uppercase" title="Agenzia Zogoroba">
+                        <span>Agenzia Zogoroba</span>
+                    </a>
+                    <a href="/dettagli/3815384" class="font1 text-uppercase" title="Negozio in vendita a Castel Maggiore (BO)">
+                        <span>Dettagli</span>
+                    </a>
+                </div>
+                <a href="javascript:void(0);" data-id="3815384"><i class="fa fa-plus"></i></a>
+                <ul>
+                    <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 24/06/2051">24/06/2051</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="property-list">
+        <div class="row">
+            <figure>
+                <a href="/dettagli/5829145" title="Negozio in vendita a Bologna (BO)">
+                    <img src="https://foto.example.org/6aa439181763.jpg" title="Negozio in vendita a Bologna (BO)" alt="Negozio in vendita a Bologna (BO)" class="annunci_img">
+                    <span class="rent z0e">vendita</span>
+                </a>
+            </figure>
+            <div class="property-list-detail">
+                <div class="property-title">
+                    <h5>
+                        <a href="/dettagli/5829145" title="Negozio in vendita a Bologna (BO)">Negozio</a>
+                        <small>Bologna (BO)</small>
+                    </h5>
+                    <h6><strong>€ 204.167</strong></h6>
+                </div>
+                <p>Casa inventata per i test, in una località di esempio. Il testo serve a controllare virgol...</p>
+                <ul>
+                    <li>2 Vani</li>
+<li>95 M<sup>2</sup></li>
+                </ul>
+                <div>
+                    <a href="/?act=annunci&agenzia=950910" class="font1 text-uppercase" title="Agenzia Nosoneta">
+                        <span>Agenzia Nosoneta</span>
+                    </a>
+                    <a href="/dettagli/5829145" class="font1 text-uppercase" title="Negozio in vendita a Bologna (BO)">
+                        <span>Dettagli</span>
+                    </a>
+                </div>
+                <a href="javascript:void(0);" data-id="5829145"><i class="fa fa-plus"></i></a>
+                <ul>
+                    <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 22/08/2051">22/08/2051</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="property-list">
+        <div class="row">
+            <figure>
+                <a href="/dettagli/4073304" title="Negozio in vendita a San Lazzaro di Savena (BO)">
+                    <img src="https://foto.example.org/38182bb212b9.jpg" title="Negozio in vendita a San Lazzaro di Savena (BO)" alt="Negozio in vendita a San Lazzaro di Savena (BO)" class="annunci_img">
+                    <span class="rent z0e">vendita</span>
+                </a>
+            </figure>
+            <div class="property-list-detail">
+                <div class="property-title">
+                    <h5>
+                        <a href="/dettagli/4073304" title="Negozio in vendita a San Lazzaro di Savena (BO)">Negozio</a>
+                        <small>San Lazzaro di Savena (BO)</small>
+                    </h5>
+                    <h6><strong>€ 258.795</strong></h6>
+                </div>
+                <p>Casa inventata per i test, in una località di esempio. La stanza più grande è un esempio. ...</p>
+                <ul>
+                    <li>5 Vani</li>
+<li>130 M<sup>2</sup></li>
+                </ul>
+                <div>
+                    <a href="/?act=annunci&agenzia=289486" class="font1 text-uppercase" title="Agenzia Manapare">
+                        <span>Agenzia Manapare</span>
+                    </a>
+                    <a href="/dettagli/4073304" class="font1 text-uppercase" title="Negozio in vendita a San Lazzaro di Savena (BO)">
+                        <span>Dettagli</span>
+                    </a>
+                </div>
+                <a href="javascript:void(0);" data-id="4073304"><i class="fa fa-plus"></i></a>
+                <ul>
+                    <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 12/09/2051">12/09/2051</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="property-list">
+        <div class="row">
+            <figure>
+                <a href="/dettagli/9440543" title="Bar in vendita a Bologna (BO)">
+                    <img src="https://foto.example.org/9868faa95fa3.jpg" title="Bar in vendita a Bologna (BO)" alt="Bar in vendita a Bologna (BO)" class="annunci_img">
+                    <span class="rent z0e">vendita</span>
+                </a>
+            </figure>
+            <div class="property-list-detail">
+                <div class="property-title">
+                    <h5>
+                        <a href="/dettagli/9440543" title="Bar in vendita a Bologna (BO)">Bar</a>
+                        <small>Bologna (BO)</small>
+                    </h5>
+                    <h6><strong>€ 249.725</strong></h6>
+                </div>
+                <p>Casa inventata per i test, in una località di esempio. C'è un balcone che non esiste. La c...</p>
+                <ul>
+                    <li>5 Vani</li>
+<li>66 M<sup>2</sup></li>
+                </ul>
+                <div>
+                    <a href="/?act=annunci&agenzia=177087" class="font1 text-uppercase" title="Agenzia Mitenefa">
+                        <span>Agenzia Mitenefa</span>
+                    </a>
+                    <a href="/dettagli/9440543" class="font1 text-uppercase" title="Bar in vendita a Bologna (BO)">
+                        <span>Dettagli</span>
+                    </a>
+                </div>
+                <a href="javascript:void(0);" data-id="9440543"><i class="fa fa-plus"></i></a>
+                <ul>
+                    <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 23/06/2051">23/06/2051</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="property-list">
+        <div class="row">
+            <figure>
+                <a href="/dettagli/6478955" title="Appartamento in vendita a Bologna (BO)">
+                    <img src="https://foto.example.org/36303beece05.jpg" title="Appartamento in vendita a Bologna (BO)" alt="Appartamento in vendita a Bologna (BO)" class="annunci_img">
+                    <span class="rent z0e">vendita</span>
+                </a>
+            </figure>
+            <div class="property-list-detail">
+                <div class="property-title">
+                    <h5>
+                        <a href="/dettagli/6478955" title="Appartamento in vendita a Bologna (BO)">Appartamento</a>
+                        <small>Bologna (BO)</small>
+                    </h5>
+                    <h6><strong>€ 177.752</strong></h6>
+                </div>
+                <p>Casa inventata per i test, in una località di esempio. La cucina è inventata, come tutto i...</p>
+                <ul>
+                    <li>5 Vani</li>
+<li>128 M<sup>2</sup></li>
+                </ul>
+                <div>
+                    <a href="/?act=annunci&agenzia=581954" class="font1 text-uppercase" title="Agenzia Sesoleri">
+                        <span>Agenzia Sesoleri</span>
+                    </a>
+                    <a href="/dettagli/6478955" class="font1 text-uppercase" title="Appartamento in vendita a Bologna (BO)">
+                        <span>Dettagli</span>
+                    </a>
+                </div>
+                <a href="javascript:void(0);" data-id="6478955"><i class="fa fa-plus"></i></a>
+                <ul>
+                    <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 15/04/2051">15/04/2051</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="property-list">
+        <div class="row">
+            <figure>
+                <a href="/dettagli/6246881" title="Villa in vendita a Imola (BO)">
+                    <img src="https://foto.example.org/5810ccd56184.jpg" title="Villa in vendita a Imola (BO)" alt="Villa in vendita a Imola (BO)" class="annunci_img">
+                    <span class="rent z0e">vendita</span>
+                </a>
+            </figure>
+            <div class="property-list-detail">
+                <div class="property-title">
+                    <h5>
+                        <a href="/dettagli/6246881" title="Villa in vendita a Imola (BO)">Villa</a>
+                        <small>Imola (BO)</small>
+                    </h5>
+                    <h6><strong>€ 198.527</strong></h6>
+                </div>
+                <p>Casa inventata per i test, in una località di esempio. Il palazzo è stato immaginato per q...</p>
+                <ul>
+                    <li>3 Vani</li>
+<li>38 M<sup>2</sup></li>
+                </ul>
+                <div>
+                    <a href="/?act=annunci&agenzia=229908" class="font1 text-uppercase" title="Agenzia Tofidalo">
+                        <span>Agenzia Tofidalo</span>
+                    </a>
+                    <a href="/dettagli/6246881" class="font1 text-uppercase" title="Villa in vendita a Imola (BO)">
+                        <span>Dettagli</span>
+                    </a>
+                </div>
+                <a href="javascript:void(0);" data-id="6246881"><i class="fa fa-plus"></i></a>
+                <ul>
+                    <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 04/05/2051">04/05/2051</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<nav aria-label="Paginazione"><ul class="pagination">
+<li><a aria-label="Prima" href="/?act=annunci&key=bologna&contratto=1&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=1">«</a></li>
+<li class="active"><a href="javascript:void(0);">1</a></li>
+<li><a href="/?act=annunci&key=bologna&contratto=1&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=2">2</a></li>
+<li><a href="/?act=annunci&key=bologna&contratto=1&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=3">3</a></li>
+<li><a aria-label="Successiva" href="/?act=annunci&key=bologna&contratto=1&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=2">›</a></li>
+<li><a aria-label="Ultima" href="/?act=annunci&key=bologna&contratto=1&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=117">»</a></li>
+</ul></nav>
+</section>
+<section class="subscribe-wrapper index">
+    <p>Vuoi pubblicare anche tu un annuncio?</p>
+</section>
+        <footer>
+            <p class="text-center"><strong>Tuttocasa.it</strong></p>
+        </footer>
+        <script src="/assets/js/scripts.js"></script>
+        <script src="/assets/js/custom.js"></script>
+    </body>
+</html>

@@ -1,0 +1,1338 @@
+{
+  "portale": "casait",
+  "descrizione": "casa.it, grande portale nazionale di agenzie; ha anche filtri per rata del mutuo, prezzo al metro e anno di costruzione.",
+  "url_base_ricerca": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2",
+  "come_si_applicano": "query string su /srp, nell'ordine e nella forma dell'uri che la pagina riceve da POST /portal-srp/api/v1/apireq a ogni clic: liste unite da virgola, intervalli MIN-MAX, booleani true/false; raggio e mappa_area nel corpo JSON delle POST della mappa",
+  "fonte_catalogo": "configurazione dei filtri nella pagina (webpack modulo 464.e(<nome>) e 45, dump in archivio delle prove); qObject dal modulo 179; uri da apireq (archivio delle prove)",
+  "filtri": [
+    {
+      "chiave": "contratto",
+      "etichetta": "Tipo di contratto",
+      "gruppo": "contratto",
+      "parametro": "tr",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "vendita",
+          "etichetta": "Vendita"
+        },
+        {
+          "valore": "affitto",
+          "etichetta": "Affitto"
+        },
+        {
+          "valore": "affitto-breve",
+          "etichetta": "Affitto breve (categoria case-vacanza)"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2",
+      "evidenza": "archivio delle prove conf.tr Buttons [vendita, affitto, affitto-breve]; archivio delle prove uri tr=affitto-breve&propertyTypeGroup=case-vacanza; vendita è il contratto di ogni base di prova_mappa e non si può provare contro se stesso",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "affitto",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "affitto-breve",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "vendita",
+          "attesa": "diverso",
+          "base_contratto": "affitto"
+        }
+      ]
+    },
+    {
+      "chiave": "comune",
+      "etichetta": "Comune",
+      "gruppo": "luogo",
+      "parametro": "q",
+      "posizione": "query",
+      "tipo": "testo",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2",
+      "evidenza": "q=<hkey>; hkey da search.resolvedLocations della pagina SEO /vendita/residenziale/<slug>/ (per esempio Milano 9f6485c2)",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "Milano",
+          "attesa": "diverso"
+        }
+      ]
+    },
+    {
+      "chiave": "zona",
+      "etichetta": "Zona del comune (i valori elencati sono un esempio, Bologna: quelli di ogni comune li legge il client dalla sua pagina)",
+      "gruppo": "luogo",
+      "parametro": "q",
+      "posizione": "query",
+      "tipo": "multiplo",
+      "valori": [
+        {
+          "valore": "navile",
+          "etichetta": "Navile"
+        },
+        {
+          "valore": "savena",
+          "etichetta": "Savena"
+        },
+        {
+          "valore": "santo-stefano",
+          "etichetta": "Santo Stefano"
+        },
+        {
+          "valore": "porto-saragozza",
+          "etichetta": "Porto-Saragozza"
+        },
+        {
+          "valore": "san-donato-san-vitale",
+          "etichetta": "San Donato-San Vitale"
+        },
+        {
+          "valore": "borgo-panigale-reno",
+          "etichetta": "Borgo Panigale-Reno"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=<hkey della zona>",
+      "evidenza": "search.breadcrumbData.dropdown.items della pagina del comune, uno slug e un hkey per zona; più zone: q=hkey1,hkey2 come le liste nell'uri di apireq",
+      "verifica": "live",
+      "prova": {
+        "valore": "santo-stefano",
+        "attesa": "meno",
+        "comune": "Bologna"
+      }
+    },
+    {
+      "chiave": "tipologia_gruppo",
+      "etichetta": "Categoria",
+      "gruppo": "tipologia",
+      "parametro": "propertyTypeGroup",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "casa",
+          "etichetta": "Casa"
+        },
+        {
+          "valore": "stanza",
+          "etichetta": "Stanza"
+        },
+        {
+          "valore": "box-posto-auto",
+          "etichetta": "Box o posto auto"
+        },
+        {
+          "valore": "cantina-solaio",
+          "etichetta": "Cantina o solaio"
+        },
+        {
+          "valore": "edificio",
+          "etichetta": "Edificio/palazzo"
+        },
+        {
+          "valore": "ufficio",
+          "etichetta": "Ufficio"
+        },
+        {
+          "valore": "commerciale",
+          "etichetta": "Immobile o attività commerciale"
+        },
+        {
+          "valore": "capannone",
+          "etichetta": "Capannone"
+        },
+        {
+          "valore": "terreno",
+          "etichetta": "Terreno"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2",
+      "evidenza": "archivio delle prove conf.propertyTypeGroup Select; Nuova costruzione è la chiave nuova_costruzione; casa, il valore predefinito, si prova contro ufficio con base_filtri",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "casa",
+          "attesa": "diverso",
+          "base_filtri": {
+            "tipologia_gruppo": "ufficio"
+          }
+        },
+        {
+          "valore": "stanza",
+          "attesa": "diverso",
+          "contratto": "affitto"
+        },
+        {
+          "valore": "box-posto-auto",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "cantina-solaio",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "edificio",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "ufficio",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "commerciale",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "capannone",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "terreno",
+          "attesa": "diverso"
+        }
+      ]
+    },
+    {
+      "chiave": "tipologia",
+      "etichetta": "Tipologia",
+      "gruppo": "tipologia",
+      "parametro": "propertyTypes",
+      "posizione": "query",
+      "tipo": "multiplo",
+      "valori": [
+        {
+          "valore": "appartamento",
+          "etichetta": "Appartamento"
+        },
+        {
+          "valore": "attico-mansarda",
+          "etichetta": "Attico/mansarda"
+        },
+        {
+          "valore": "baita-bungalow-chalet-trullo",
+          "etichetta": "Baita/bungalow/chalet/trullo"
+        },
+        {
+          "valore": "casa-bi-trifamiliare",
+          "etichetta": "Casa bifamiliare"
+        },
+        {
+          "valore": "casa-indipendente",
+          "etichetta": "Casa indipendente"
+        },
+        {
+          "valore": "loft",
+          "etichetta": "Loft"
+        },
+        {
+          "valore": "rustico-casale",
+          "etichetta": "Rustico/casale"
+        },
+        {
+          "valore": "villa",
+          "etichetta": "Villa"
+        },
+        {
+          "valore": "villetta-a-schiera",
+          "etichetta": "Villetta a schiera"
+        },
+        {
+          "valore": "negozio-locale-commerciale",
+          "etichetta": "Negozio/locale commerciale (categoria commerciale)"
+        },
+        {
+          "valore": "attivita-licenza-commerciale",
+          "etichetta": "Attività/licenza (categoria commerciale)"
+        },
+        {
+          "valore": "terreno-agricolo",
+          "etichetta": "Terreno agricolo (categoria terreno)"
+        },
+        {
+          "valore": "terreno-edificabile",
+          "etichetta": "Terreno edificabile (categoria terreno)"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&propertyTypes=appartamento",
+      "evidenza": "archivio delle prove conf.propertyTypes.values per categoria (casa, commerciale, terreno); archivio delle prove uri propertyTypes=appartamento,attico-mansarda; il client mette la categoria della tipologia come fa il select",
+      "verifica": "live",
+      "prova": [
+        {
+          "valore": "appartamento",
+          "attesa": "meno"
+        },
+        {
+          "valore": "attico-mansarda",
+          "attesa": "meno"
+        },
+        {
+          "valore": "baita-bungalow-chalet-trullo",
+          "attesa": "meno",
+          "comune": "Alberobello"
+        },
+        {
+          "valore": "casa-bi-trifamiliare",
+          "attesa": "meno"
+        },
+        {
+          "valore": "casa-indipendente",
+          "attesa": "meno"
+        },
+        {
+          "valore": "loft",
+          "attesa": "meno",
+          "comune": "Milano"
+        },
+        {
+          "valore": "rustico-casale",
+          "attesa": "meno",
+          "comune": "a0d22860"
+        },
+        {
+          "valore": "villa",
+          "attesa": "meno"
+        },
+        {
+          "valore": "villetta-a-schiera",
+          "attesa": "meno"
+        },
+        {
+          "valore": "negozio-locale-commerciale",
+          "attesa": "diverso",
+          "comune": "9f6485c2"
+        },
+        {
+          "valore": "attivita-licenza-commerciale",
+          "attesa": "diverso",
+          "comune": "9f6485c2"
+        },
+        {
+          "valore": "terreno-agricolo",
+          "attesa": "diverso"
+        },
+        {
+          "valore": "terreno-edificabile",
+          "attesa": "diverso"
+        }
+      ]
+    },
+    {
+      "chiave": "prezzo_min",
+      "etichetta": "Prezzo minimo",
+      "gruppo": "prezzo",
+      "parametro": "price",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&price=100000-",
+      "evidenza": "archivio delle prove price=100000-300000; HAR price=-300000",
+      "verifica": "live",
+      "prova": {
+        "valore": 100000,
+        "attesa": "meno"
+      },
+      "unita": "EUR"
+    },
+    {
+      "chiave": "prezzo_max",
+      "etichetta": "Prezzo massimo",
+      "gruppo": "prezzo",
+      "parametro": "price",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&price=-300000",
+      "evidenza": "archivio delle prove price=100000-300000; HAR price=-300000",
+      "verifica": "live",
+      "prova": {
+        "valore": 300000,
+        "attesa": "meno"
+      },
+      "unita": "EUR"
+    },
+    {
+      "chiave": "prezzo_mq_min",
+      "etichetta": "Prezzo al m² minimo",
+      "gruppo": "prezzo",
+      "parametro": "mqPrice",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&mqPrice=2500-",
+      "evidenza": "archivio delle prove conf.mqPrice DnDSlider; archivio delle prove mqPrice=1000-3000",
+      "verifica": "live",
+      "prova": {
+        "valore": 2500,
+        "attesa": "meno"
+      },
+      "unita": "EUR/m²"
+    },
+    {
+      "chiave": "prezzo_mq_max",
+      "etichetta": "Prezzo al m² massimo",
+      "gruppo": "prezzo",
+      "parametro": "mqPrice",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&mqPrice=-2000",
+      "evidenza": "archivio delle prove conf.mqPrice DnDSlider; archivio delle prove mqPrice=1000-3000",
+      "verifica": "live",
+      "prova": {
+        "valore": 2000,
+        "attesa": "meno"
+      },
+      "unita": "EUR/m²"
+    },
+    {
+      "chiave": "rata_mutuo_min",
+      "etichetta": "Rata mutuo minima",
+      "gruppo": "prezzo",
+      "parametro": "payment",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&payment=800-",
+      "evidenza": "archivio delle prove conf.payment DnDSlider; archivio delle prove payment=-800",
+      "verifica": "live",
+      "prova": {
+        "valore": 800,
+        "attesa": "meno"
+      },
+      "unita": "EUR/mese"
+    },
+    {
+      "chiave": "rata_mutuo_max",
+      "etichetta": "Rata mutuo massima",
+      "gruppo": "prezzo",
+      "parametro": "payment",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&payment=-800",
+      "evidenza": "archivio delle prove conf.payment DnDSlider; archivio delle prove payment=-800",
+      "verifica": "live",
+      "prova": {
+        "valore": 800,
+        "attesa": "meno"
+      },
+      "unita": "EUR/mese"
+    },
+    {
+      "chiave": "mq_min",
+      "etichetta": "Superficie minima",
+      "gruppo": "superficie",
+      "parametro": "mq",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&mq=80-",
+      "evidenza": "archivio delle prove conf.mq DnDSlider; archivio delle prove mq=50-120",
+      "verifica": "live",
+      "prova": {
+        "valore": 80,
+        "attesa": "meno"
+      },
+      "unita": "m²"
+    },
+    {
+      "chiave": "mq_max",
+      "etichetta": "Superficie massima",
+      "gruppo": "superficie",
+      "parametro": "mq",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&mq=-80",
+      "evidenza": "archivio delle prove conf.mq DnDSlider; archivio delle prove mq=50-120",
+      "verifica": "live",
+      "prova": {
+        "valore": 80,
+        "attesa": "meno"
+      },
+      "unita": "m²"
+    },
+    {
+      "chiave": "locali_min",
+      "etichetta": "Locali minimi",
+      "gruppo": "locali",
+      "parametro": "rooms",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&rooms=3-",
+      "evidenza": "archivio delle prove conf.rooms DnDSlider 1..8; archivio delle prove rooms=2-4",
+      "verifica": "live",
+      "prova": {
+        "valore": 3,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "locali_max",
+      "etichetta": "Locali massimi",
+      "gruppo": "locali",
+      "parametro": "rooms",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&rooms=-3",
+      "evidenza": "archivio delle prove conf.rooms DnDSlider 1..8; archivio delle prove rooms=2-4",
+      "verifica": "live",
+      "prova": {
+        "valore": 3,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "bagni_min",
+      "etichetta": "Bagni (almeno)",
+      "gruppo": "locali",
+      "parametro": "bathrooms",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [
+        {
+          "valore": 1,
+          "etichetta": "1+"
+        },
+        {
+          "valore": 2,
+          "etichetta": "2+"
+        },
+        {
+          "valore": 3,
+          "etichetta": "3+"
+        },
+        {
+          "valore": 4,
+          "etichetta": "4+"
+        },
+        {
+          "valore": 5,
+          "etichetta": "5+"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&bathrooms=2-",
+      "evidenza": "archivio delle prove conf.bathrooms Buttons 1..5; clic reale 'Filtra per numero di bagni: 2+' -> bathrooms=2-",
+      "verifica": "live",
+      "prova": {
+        "valore": 2,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "box_auto",
+      "etichetta": "Box/posti auto (almeno)",
+      "gruppo": "dotazioni",
+      "parametro": "parkingSpaces",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [
+        {
+          "valore": 1,
+          "etichetta": "1+"
+        },
+        {
+          "valore": 2,
+          "etichetta": "2+"
+        },
+        {
+          "valore": 3,
+          "etichetta": "3+"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&parkingSpaces=-1",
+      "evidenza": "archivio delle prove conf.parkingSpaces Buttons 1..3 'Box/posti auto'; archivio delle prove parkingSpaces=1-",
+      "verifica": "live",
+      "prova": {
+        "valore": 1,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "anno_costruzione_min",
+      "etichetta": "Anno di costruzione minimo",
+      "gruppo": "edificio",
+      "parametro": "constructionYear",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&constructionYear=2000-",
+      "evidenza": "archivio delle prove conf.constructionYear DnDSlider 1850..2015; archivio delle prove constructionYear=1990-",
+      "verifica": "live",
+      "prova": {
+        "valore": 2000,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "anno_costruzione_max",
+      "etichetta": "Anno di costruzione massimo",
+      "gruppo": "edificio",
+      "parametro": "constructionYear",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&constructionYear=-1970",
+      "evidenza": "archivio delle prove conf.constructionYear DnDSlider 1850..2015; archivio delle prove constructionYear=1990-",
+      "verifica": "live",
+      "prova": {
+        "valore": 1970,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "piano",
+      "etichetta": "Piano",
+      "gruppo": "edificio",
+      "parametro": "level",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "terra",
+          "etichetta": "piano terra (level=0)"
+        },
+        {
+          "valore": "intermedio",
+          "etichetta": "intermedio (level=999)"
+        },
+        {
+          "valore": "ultimo",
+          "etichetta": "ultimo (level=1000)"
+        },
+        {
+          "valore": "1",
+          "etichetta": "almeno 1° (level=1)"
+        },
+        {
+          "valore": "2",
+          "etichetta": "almeno 2° (level=2)"
+        },
+        {
+          "valore": "3",
+          "etichetta": "almeno 3° (level=3)"
+        },
+        {
+          "valore": "4",
+          "etichetta": "almeno 4° (level=4)"
+        },
+        {
+          "valore": "5",
+          "etichetta": "almeno 5° (level=5)"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&level=1000",
+      "evidenza": "archivio delle prove conf.level TwoLevelsButtons; archivio delle prove level=1000 (ultimo), B.json level=0 (piano terra), C.json level=3, D.json level=999 (intermedio)",
+      "verifica": "live",
+      "prova": {
+        "valore": "ultimo",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "ascensore",
+      "etichetta": "Ascensore",
+      "gruppo": "dotazioni",
+      "parametro": "lift",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "si",
+          "etichetta": "sì (lift=true)"
+        },
+        {
+          "valore": "no",
+          "etichetta": "no (lift=false)"
+        },
+        {
+          "valore": "1",
+          "etichetta": "sì, se il piano è almeno 1 (liftIfAtLeast=1)"
+        },
+        {
+          "valore": "2",
+          "etichetta": "sì, se il piano è almeno 2 (liftIfAtLeast=2)"
+        },
+        {
+          "valore": "3",
+          "etichetta": "sì, se il piano è almeno 3 (liftIfAtLeast=3)"
+        },
+        {
+          "valore": "4",
+          "etichetta": "sì, se il piano è almeno 4 (liftIfAtLeast=4)"
+        },
+        {
+          "valore": "5",
+          "etichetta": "sì, se il piano è almeno 5 (liftIfAtLeast=5)"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&lift=true",
+      "evidenza": "archivio delle prove conf.lift TwoLevelsButtons; archivio delle prove lift=true, C.json lift=false, B.json liftIfAtLeast=2",
+      "verifica": "live",
+      "prova": {
+        "valore": "si",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "giardino",
+      "etichetta": "Giardino",
+      "gruppo": "dotazioni",
+      "parametro": "garden",
+      "posizione": "query",
+      "tipo": "multiplo",
+      "valori": [
+        {
+          "valore": "comune",
+          "etichetta": "comune"
+        },
+        {
+          "valore": "privato",
+          "etichetta": "privato"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&garden=privato",
+      "evidenza": "archivio delle prove conf.garden MultipleButtons; archivio delle prove garden=privato",
+      "verifica": "live",
+      "prova": {
+        "valore": "privato",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "balcone_o_terrazzo",
+      "etichetta": "Balcone o terrazzo",
+      "gruppo": "dotazioni",
+      "parametro": "balconyTerrace",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&balconyTerrace=balcone,terrazzo",
+      "evidenza": "archivio delle prove conf.balconyTerrace MultipleButtons con entrambi i valori; riepilogo UI 'con balcone o terrazzo'; GET con balconyTerrace=balcone,terrazzo: search.apireq filtri balcony:true, terrace:true, il totale scende",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "piscina",
+      "etichetta": "Con piscina",
+      "gruppo": "dotazioni",
+      "parametro": "hasSwimmingPool",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&hasSwimmingPool=true",
+      "evidenza": "archivio delle prove conf.hasSwimmingPool Checkbox; archivio delle prove hasSwimmingPool=true",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "portineria",
+      "etichetta": "Con portineria",
+      "gruppo": "dotazioni",
+      "parametro": "hasReception",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&hasReception=true",
+      "evidenza": "archivio delle prove conf.hasReception Checkbox; archivio delle prove hasReception=true",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "riscaldamento",
+      "etichetta": "Riscaldamento",
+      "gruppo": "impianti",
+      "parametro": "heating",
+      "posizione": "query",
+      "tipo": "multiplo",
+      "valori": [
+        {
+          "valore": "centralizzato",
+          "etichetta": "centralizzato"
+        },
+        {
+          "valore": "autonomo",
+          "etichetta": "autonomo"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&heating=autonomo",
+      "evidenza": "archivio delle prove conf.heating MultipleButtons; archivio delle prove heating=autonomo",
+      "verifica": "live",
+      "prova": {
+        "valore": "autonomo",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "aria_condizionata",
+      "etichetta": "Con aria condizionata",
+      "gruppo": "impianti",
+      "parametro": "hasAC",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&hasAC=true",
+      "evidenza": "archivio delle prove conf.hasAC Checkbox; archivio delle prove hasAC=true",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "classe_energetica",
+      "etichetta": "Classe energetica (almeno)",
+      "gruppo": "impianti",
+      "parametro": "energyClass",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "G",
+          "etichetta": "G"
+        },
+        {
+          "valore": "F",
+          "etichetta": "F"
+        },
+        {
+          "valore": "E",
+          "etichetta": "E"
+        },
+        {
+          "valore": "D",
+          "etichetta": "D"
+        },
+        {
+          "valore": "C",
+          "etichetta": "C"
+        },
+        {
+          "valore": "B",
+          "etichetta": "B"
+        },
+        {
+          "valore": "A",
+          "etichetta": "A/A+"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&energyClass=C",
+      "evidenza": "archivio delle prove conf.energyClass Buttons G..A; riepilogo UI 'con classe energetica almeno X'; archivio delle prove energyClass=C",
+      "verifica": "live",
+      "prova": {
+        "valore": "C",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "stato_immobile",
+      "etichetta": "Condizioni immobile",
+      "gruppo": "stato",
+      "parametro": "condition",
+      "posizione": "query",
+      "tipo": "multiplo",
+      "valori": [
+        {
+          "valore": "nuovo-ristrutturato",
+          "etichetta": "nuovo/ottimo (condition=nuovo,ristrutturato)"
+        },
+        {
+          "valore": "abitabile",
+          "etichetta": "buono/abitabile"
+        },
+        {
+          "valore": "da-ristrutturare",
+          "etichetta": "da ristrutturare"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&condition=da-ristrutturare",
+      "evidenza": "archivio delle prove conf.condition MultipleButtons; modulo 179 nuovo-ristrutturato -> [nuovo, ristrutturato]; archivio delle prove condition=nuovo,ristrutturato,da-ristrutturare, B.json condition=abitabile",
+      "verifica": "live",
+      "prova": {
+        "valore": "da-ristrutturare",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "arredato",
+      "etichetta": "Arredamento",
+      "gruppo": "stato",
+      "parametro": "furniture",
+      "posizione": "query",
+      "tipo": "multiplo",
+      "valori": [
+        {
+          "valore": "no",
+          "etichetta": "non arredato"
+        },
+        {
+          "valore": "parzialmente",
+          "etichetta": "solo cucina"
+        },
+        {
+          "valore": "completamente",
+          "etichetta": "arredato"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&furniture=completamente",
+      "evidenza": "archivio delle prove conf.furniture MultipleButtons; archivio delle prove furniture=completamente, B.json furniture=no,parzialmente",
+      "verifica": "live",
+      "prova": {
+        "valore": "completamente",
+        "attesa": "meno",
+        "contratto": "affitto"
+      }
+    },
+    {
+      "chiave": "occupato",
+      "etichetta": "Occupato al rogito",
+      "gruppo": "disponibilita",
+      "parametro": "availability",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&availability=occupato",
+      "evidenza": "archivio delle prove conf.availability Select [occupato, libero, nuda-proprieta, affittato]; archivio delle prove availability=libero; una sola tra occupato, libero, nuda_proprieta, a_reddito",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "libero",
+      "etichetta": "Libero al rogito",
+      "gruppo": "disponibilita",
+      "parametro": "availability",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&availability=libero",
+      "evidenza": "archivio delle prove conf.availability Select; archivio delle prove availability=libero",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "nuda_proprieta",
+      "etichetta": "Nuda proprietà",
+      "gruppo": "disponibilita",
+      "parametro": "availability",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&availability=nuda-proprieta",
+      "evidenza": "archivio delle prove conf.availability Select; archivio delle prove availability=nuda-proprieta",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno",
+        "comune": "9f6485c2"
+      }
+    },
+    {
+      "chiave": "a_reddito",
+      "etichetta": "Affittato al rogito (a reddito)",
+      "gruppo": "disponibilita",
+      "parametro": "availability",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&availability=affittato",
+      "evidenza": "archivio delle prove conf.availability Select 'affittato'; riepilogo UI 'affittato al rogito'",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno",
+        "comune": "9f6485c2"
+      }
+    },
+    {
+      "chiave": "escludi_in_costruzione",
+      "etichetta": "Escludi immobili in costruzione",
+      "gruppo": "stato",
+      "parametro": "isUnderConstruction",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&isUnderConstruction=false",
+      "evidenza": "archivio delle prove conf.isUnderConstruction Checkbox 'escludi immobili in costruzione'; archivio delle prove isUnderConstruction=false",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "nuova_costruzione",
+      "etichetta": "Nuova costruzione",
+      "gruppo": "tipologia",
+      "parametro": "propertyTypeGroup",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&propertyTypeGroup=nuova-costruzione",
+      "evidenza": "archivio delle prove conf.propertyTypeGroup valore nuova-costruzione; archivio delle prove propertyTypeGroup=nuova-costruzione; newBuilding non entra nell'URL (A.json)",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "immobili_di_prestigio",
+      "etichetta": "Solo immobili di prestigio",
+      "gruppo": "stato",
+      "parametro": "isLux",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&isLux=true",
+      "evidenza": "archivio delle prove conf.isLux Checkbox; archivio delle prove isLux=true",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "escludi_trattative_riservate",
+      "etichetta": "Escludi trattative riservate",
+      "gruppo": "prezzo",
+      "parametro": "isPrivateNegotiation",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&isPrivateNegotiation=false",
+      "evidenza": "archivio delle prove conf.excludePrivateNegotiation Checkbox; modulo 179 -> isPrivateNegotiation=false; archivio delle prove",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "solo_trattative_riservate",
+      "etichetta": "Solo trattative riservate",
+      "gruppo": "prezzo",
+      "parametro": "isPrivateNegotiation",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&isPrivateNegotiation=true",
+      "evidenza": "archivio delle prove conf.onlyPrivateNegotiation Checkbox; modulo 179 -> isPrivateNegotiation=true; archivio delle prove",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "asta",
+      "etichetta": "Aste",
+      "gruppo": "stato",
+      "parametro": "isAuction",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "solo",
+          "etichetta": "solo aste (isAuction=true)"
+        },
+        {
+          "valore": "escludi",
+          "etichetta": "escludi aste (isAuction=false)"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&isAuction=false",
+      "evidenza": "archivio delle prove conf.isAuction Buttons [indifferente, solo aste, escludi aste]; archivio delle prove isAuction=false, B.json isAuction=true",
+      "verifica": "live",
+      "prova": {
+        "valore": "escludi",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "con_foto",
+      "etichetta": "Solo annunci con foto",
+      "gruppo": "media",
+      "parametro": "hasPhoto",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&hasPhoto=true",
+      "evidenza": "archivio delle prove conf.hasPhoto Checkbox; archivio delle prove hasPhoto=true",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "con_virtual_tour",
+      "etichetta": "Con visita guidata",
+      "gruppo": "media",
+      "parametro": "hasVirtualTour",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&hasVirtualTour=true",
+      "evidenza": "archivio delle prove conf.hasVirtualTour Checkbox 'con visita guidata'; archivio delle prove hasVirtualTour=true",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "pubblicato_da",
+      "etichetta": "Tipo di inserzionista",
+      "gruppo": "inserzionista",
+      "parametro": "publisher",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "agenzie",
+          "etichetta": "agenzie"
+        },
+        {
+          "valore": "privati",
+          "etichetta": "privati"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&publisher=agenzie",
+      "evidenza": "archivio delle prove conf.publisher Buttons; archivio delle prove publisher=privati, C.json publisher=agenzie",
+      "verifica": "live",
+      "prova": {
+        "valore": "agenzie",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "da_privato",
+      "etichetta": "Da privato",
+      "gruppo": "inserzionista",
+      "parametro": "publisher",
+      "posizione": "query",
+      "tipo": "booleano",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&publisher=privati",
+      "evidenza": "archivio delle prove conf.publisher valore privati; archivio delle prove publisher=privati; stessa leva di pubblicato_da=privati",
+      "verifica": "live",
+      "prova": {
+        "valore": true,
+        "attesa": "meno",
+        "comune": "9f6485c2"
+      }
+    },
+    {
+      "chiave": "data_pubblicazione",
+      "etichetta": "Data di pubblicazione",
+      "gruppo": "inserzionista",
+      "parametro": "publicationDt",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "2d",
+          "etichetta": "ultime 48 ore"
+        },
+        {
+          "valore": "7d",
+          "etichetta": "ultima settimana"
+        },
+        {
+          "valore": "30d",
+          "etichetta": "ultimo mese"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&publicationDt=7d",
+      "evidenza": "archivio delle prove conf.publicationDt Select; archivio delle prove publicationDt=7d",
+      "verifica": "live",
+      "prova": {
+        "valore": "7d",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "tipo_affitto",
+      "etichetta": "Tipo di affitto",
+      "gruppo": "contratto",
+      "parametro": "rentType",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "residential",
+          "etichetta": "a lungo termine"
+        },
+        {
+          "valore": "seasonalRental",
+          "etichetta": "transitorio"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=affitto&propertyTypeGroup=casa&q=9f6485c2&rentType=residential",
+      "evidenza": "archivio delle prove conf.rentType Buttons (solo affitto); archivio delle prove rentType=residential",
+      "verifica": "live",
+      "prova": {
+        "valore": "seasonalRental",
+        "attesa": "meno",
+        "contratto": "affitto"
+      }
+    },
+    {
+      "chiave": "raggio",
+      "etichetta": "Raggio in metri dal centro del comune",
+      "gruppo": "luogo",
+      "parametro": "geocircle",
+      "posizione": "corpo",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "POST https://www.casa.it/portal-srp/api/v1/apireq {\"qObject\":{\"tr\":\"vendita\",\"propertyTypeGroup\":\"casa\",\"geocircle\":[{\"circle\":{\"center\":[44.4949,11.3426],\"radius\":1000}}]},\"pageType\":\"searchMap\",...} poi POST /portal-srp/api/v1/search-map con la sua risposta apireq",
+      "evidenza": "mappa /srp/map, strumento cerchio: bundle/common.js geocircle:[{circle:{center:[lat,lng],radius}}] con q:null; mappa/searchMap.js: POST apireq pageType searchMap, poi POST search-map con apireq+uri+queryParameters. GET /srp con geocircle risponde 503. Centro del comune da resolvedLocations: gli annunci letti stanno tutti entro il raggio",
+      "verifica": "live",
+      "prova": {
+        "valore": 1000,
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "mappa_area",
+      "etichetta": "Area disegnata sulla mappa (lat,lon;lat,lon;...)",
+      "gruppo": "luogo",
+      "parametro": "geopolygon",
+      "posizione": "corpo",
+      "tipo": "testo",
+      "valori": [],
+      "esempio": "POST https://www.casa.it/portal-srp/api/v1/apireq {\"qObject\":{\"tr\":\"vendita\",\"propertyTypeGroup\":\"casa\",\"geopolygon\":[{\"polygon\":[[44.49,11.33],[44.5,11.36],[44.485,11.365],[44.48,11.34]]}]},\"pageType\":\"searchMap\",...} poi POST /portal-srp/api/v1/search-map",
+      "evidenza": "mappa /srp/map, strumento disegno: bundle/common.js geopolygon:[{polygon:[[lat,lng],...]}] con q:null; stesse due POST del raggio (mappa/searchMap.js). Gli annunci letti stanno tutti dentro il poligono",
+      "verifica": "live",
+      "prova": {
+        "valore": "44.4900,11.3300;44.5000,11.3600;44.4850,11.3650;44.4800,11.3400",
+        "attesa": "meno"
+      }
+    },
+    {
+      "chiave": "ordinamento",
+      "etichetta": "Ordina per",
+      "gruppo": "ordinamento",
+      "parametro": "sortType",
+      "posizione": "query",
+      "tipo": "enum",
+      "valori": [
+        {
+          "valore": "relevance",
+          "etichetta": "Più rilevanti"
+        },
+        {
+          "valore": "date-desc",
+          "etichetta": "Data più recente"
+        },
+        {
+          "valore": "date-asc",
+          "etichetta": "Data meno recente"
+        },
+        {
+          "valore": "price-asc",
+          "etichetta": "Prezzo - dal più basso"
+        },
+        {
+          "valore": "price-desc",
+          "etichetta": "Prezzo - dal più alto"
+        },
+        {
+          "valore": "surface-asc",
+          "etichetta": "Superficie - dalla minore"
+        },
+        {
+          "valore": "surface-desc",
+          "etichetta": "Superficie - dalla maggiore"
+        }
+      ],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&sortType=date-desc",
+      "evidenza": "modulo 45.h realEstate; clic reale 'Data più recente' -> sortType=date-desc; apireq/B.json sortType=surface-desc",
+      "verifica": "live",
+      "prova": {
+        "valore": "date-desc",
+        "attesa": "ordine_diverso"
+      }
+    },
+    {
+      "chiave": "pagina",
+      "etichetta": "Pagina",
+      "gruppo": "paginazione",
+      "parametro": "page",
+      "posizione": "query",
+      "tipo": "intero",
+      "valori": [],
+      "esempio": "https://www.casa.it/srp?tr=vendita&propertyTypeGroup=casa&q=9f6485c2&page=2",
+      "evidenza": "HAR voce 2 pagina 2; search.paginator 20 annunci per pagina",
+      "verifica": "live",
+      "prova": {
+        "valore": 2,
+        "attesa": "pagina"
+      }
+    }
+  ],
+  "assenti": [
+    {
+      "chiave": "posto_auto",
+      "evidenza": "SRP casa.it: configurazione completa dei filtri della pagina (modulo webpack 464.e, archivio delle prove, 42 controlli) e pannello filtri SSR: un solo controllo 'Box/posti auto' (parkingSpaces), mappato come box_auto; nessun filtro separato per il posto auto"
+    },
+    {
+      "chiave": "cantina",
+      "evidenza": "SRP casa.it: configurazione completa dei filtri della pagina (modulo webpack 464.e, archivio delle prove, 42 controlli) e pannello filtri SSR: nessun filtro 'con cantina' tra gli attributi; Cantina o solaio esiste solo come categoria (tipologia_gruppo=cantina-solaio)"
+    },
+    {
+      "chiave": "vista_mare",
+      "evidenza": "SRP casa.it: configurazione completa dei filtri della pagina (modulo webpack 464.e, archivio delle prove, 42 controlli) e pannello filtri SSR: nessun controllo vista mare"
+    },
+    {
+      "chiave": "con_planimetria",
+      "evidenza": "SRP casa.it: configurazione completa dei filtri della pagina (modulo webpack 464.e, archivio delle prove, 42 controlli) e pannello filtri SSR: nessun controllo 'con planimetria' (solo con foto e con visita guidata)"
+    },
+    {
+      "chiave": "con_video",
+      "evidenza": "SRP casa.it: configurazione completa dei filtri della pagina (modulo webpack 464.e, archivio delle prove, 42 controlli) e pannello filtri SSR: nessun controllo 'con video'; hasVirtualTour è 'con visita guidata', mappato come con_virtual_tour"
+    },
+    {
+      "chiave": "ribassato",
+      "evidenza": "SRP casa.it: configurazione completa dei filtri della pagina (modulo webpack 464.e, archivio delle prove, 42 controlli) e pannello filtri SSR: nessun controllo per i prezzi ribassati"
+    },
+    {
+      "chiave": "parola_chiave",
+      "evidenza": "SRP casa.it: configurazione completa dei filtri della pagina (modulo webpack 464.e, archivio delle prove, 42 controlli) e pannello filtri SSR: nessun campo di testo libero nel pannello filtri"
+    },
+    {
+      "chiave": "balcone",
+      "evidenza": "misura dal vivo sulla vendita in un comune: balconyTerrace=balcone nell'URL /srp dà lo stesso totale della base in tutte le forme provate (=balcone, =balcone, con virgola finale, balcony=true, chiave ripetuta, balconyTerrace[]=balcone) e search.apireq resta senza il filtro; con i due valori insieme balconyTerrace=balcone,terrazzo il totale scende, voce balcone_o_terrazzo. L'interfaccia mostra il bottone ma il server non applica il valore da solo: il client solleva ValueError e indica balcone_o_terrazzo"
+    },
+    {
+      "chiave": "terrazzo",
+      "evidenza": "misura dal vivo sulla vendita in un comune: balconyTerrace=terrazzo nell'URL /srp dà lo stesso totale della base in tutte le forme provate (stesse forme del balcone, il controllo è lo stesso MultipleButtons) e search.apireq resta senza il filtro; con i due valori insieme balconyTerrace=balcone,terrazzo il totale scende, voce balcone_o_terrazzo. L'interfaccia mostra il bottone ma il server non applica il valore da solo: il client solleva ValueError e indica balcone_o_terrazzo"
+    }
+  ],
+  "non_trovati": [
+    "Filtri solo commerciali (con mura includes_property_ownership, licenseTypeGroups, officeType, commercial_building_location): esistono solo con categoria commerciale/ufficio; non mappati perché prova_mappa confronta sempre con la base casa e una prova misurerebbe il cambio di categoria, non il filtro",
+    "Vicino a (poi: scuole, supermercati, farmacie...; nearby: tempo di percorrenza da un indirizzo): chiede un punto o un indirizzo; non mappato"
+  ],
+  "note": "Comune: q=<hkey>, hkey letto da /vendita/residenziale/<slug>/ (search.resolvedLocations, livello 9). Zona: hkey delle zone del comune, sostituisce q. raggio e mappa_area sostituiscono q come fa la mappa e passano dalle due POST della mappa (apireq con pageType searchMap, poi search-map): GET /srp con geocircle risponde 503. contratto=vendita si prova con base_contratto affitto, tipologia_gruppo=casa con base_filtri tipologia_gruppo=ufficio. Voci tolte: tipo_prezzo (priceType non entra nell'URL), nuova_costruzione su newBuilding (non entra nell'URL, sostituita da propertyTypeGroup=nuova-costruzione), prezzo_al_mq/rata_mutuo/anno_costruzione a intervallo (divise in _min e _max). 20 annunci per pagina. Balcone e terrazzo sono in assenti (il server non li applica da soli, misura nell'evidenza): resta balcone_o_terrazzo. Nelle prove di tipologia (rustico, negozio, attività), nuda_proprieta, a_reddito e da_privato il comune è l'hkey (Milano 9f6485c2, Roma a0d22860): il client lo accetta e non rilegge la pagina SEO."
+}

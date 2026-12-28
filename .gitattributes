@@ -1,0 +1,3 @@
+# Le stesse righe su Mac e Windows: git non cambia le risposte registrate e l'hook resta leggibile da sh.
+* text=auto eol=lf
+tests/fixtures/** -text

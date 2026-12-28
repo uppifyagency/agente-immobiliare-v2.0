@@ -1,0 +1,85 @@
+# Esempio di agenzia.toml, la configurazione dell'agenzia per agente-immobiliare.
+#
+# Non serve copiarlo a mano: la configurazione guidata (skill `configura`, oppure dalla cartella plugin/
+# `python -m motore.configura`) fa le domande, prova ogni voce e scrive il file vero in
+# ~/agente-immobiliare/agenzia.toml. Per usare un altro percorso: variabile d'ambiente AGENTE_IMMOBILIARE_AGENZIA.
+#
+# Il file lo legge e lo controlla solo plugin/motore/agenzia.py: una sezione o una chiave sconosciuta, un testo
+# vuoto dove serve o un ufficio tavolare che non esiste fermano l'agente con un messaggio che dice cosa correggere.
+#
+# I segreti NON stanno qui. Il PIT di Delera, il token del Tavolare, quello del bot Telegram e gli indirizzi segreti dei
+# calendari stanno cifrati per l'utente del computer (Portachiavi su macOS, DPAPI su Windows), in plugin/motore/portali/segreti.py.
+
+# Obbligatoria.
+[agenzia]
+nome = "Agenzia Esempio"                 # testo, non vuoto
+zone = ["Bologna", "Imola"]              # città e zone di lavoro, elenco di testi (può essere vuoto)
+
+# Facoltativa. Percorsi completi o che iniziano con ~ (anche su Windows: ~ è la cartella dell'utente).
+[cartelle]
+lavoro = "~/agente-immobiliare"                 # predefinita; dentro: ricerche/, tavolare/, annunci/, delera-mappa.json
+consegne = "~/agente-immobiliare/consegne"      # predefinita <lavoro>/consegne: i file da mandare o caricare su Drive
+
+# Obbligatoria.
+[delera]
+location_id = "abcDEF1234567890ghij"     # Delera > Impostazioni > Profilo dell'attività > Location ID
+
+# Gli utenti della location Delera, uno per tabella. La configurazione guidata li legge da Delera.
+[[utenti]]
+nome = "Anna Esempio"
+delera_id = "utente0000000000001"
+ruolo = "amministratore"                 # "amministratore" o "agente" (predefinito "agente")
+
+[[utenti]]
+nome = "Luca Esempio"
+delera_id = "utente0000000000002"
+ruolo = "agente"
+
+# Facoltativa. I portali su cui l'agenzia pubblica gli annunci: getrix, idealista, subito.
+[annunci]
+portali = ["getrix", "idealista", "subito"]
+
+# Facoltativa, solo dove ci sono i libri fondiari del Friuli Venezia Giulia: senza ufficio il Tavolare non si usa.
+[tavolare]
+ufficio = "Gorizia"            # Trieste, Gorizia, Monfalcone, Gradisca d'Isonzo, Cervignano del Friuli, Pontebba
+persona_spid = "Anna Esempio"  # chi fa il login SPID: compare nel messaggio che chiede di rifarlo
+
+# Facoltativa: il bot Telegram dell'agenzia (skill `configura`, passo Telegram). Il token del bot NON sta qui:
+# sta cifrato come il PIT. Senza [telegram] il bot non c'è.
+[telegram]
+cartella = "~/agente-immobiliare/bot"   # predefinita <lavoro>/bot: la cartella della sessione del bot, con consegne/
+responsabile = "Anna Esempio"           # chi fa dal computer quello che il bot non fa (predefinito: il primo ammesso)
+avvisi = ["Anna Esempio"]               # ammessi che ricevono gli avvisi sul bot (predefinito: il responsabile)
+interni = ["anna@example.com", "@example.org"]  # a questi indirizzi il bot scrive senza conferma; "@dominio" solo se è dell'agenzia
+
+# Chi può scrivere al bot, una tabella per persona. Il numero lo dà @userinfobot su Telegram.
+[[ammessi]]
+nome = "Anna Esempio"
+telegram_id = "100000001"
+
+[[ammessi]]
+nome = "Luca Esempio"
+telegram_id = "100000002"
+
+# Facoltativa: la ricerca nei documenti, nei calendari e nella posta dell'agenzia (skill `archivio`). Serve almeno una cartella,
+# un calendario o una casella. L'indice sta in ~/.agente-immobiliare-archivio.
+[archivio]
+cartelle = ["~/Documenti Agenzia"]       # con tutte le sottocartelle; una cartella non può stare dentro un'altra
+escludi = ["Personale"]                  # nomi di cartelle da lasciare fuori, ovunque si trovino
+calendari = ["Visite", "Agenda"]         # solo i nomi: l'indirizzo segreto lo chiede la configurazione e lo salva cifrato
+orari = ["12:30", "19:30"]               # predefiniti: quando si aggiorna, ogni giorno
+solo_online = "segnala"                  # file rimasti nel cloud. "segnala" (predefinito): li elenca. "leggi": li scarica
+bot = []                                 # dove può cercare il bot Telegram: documenti, calendari, posta. Predefinito: da nessuna parte
+
+# Facoltativa, una tabella per casella: la posta dell'agenzia, in sola lettura. La password NON sta qui: la chiede la
+# configurazione e la salva cifrata. Microsoft 365 e Outlook.com non sono supportati.
+[[caselle]]
+indirizzo = "info@example.com"
+server = "imap.example.com"
+porta = 993                              # predefinita; la connessione è sempre cifrata
+cartelle_escluse = ["Spam", "Cestino"]   # senza questa riga restano fuori spam, cestino e bozze; [] copia tutto
+mittenti_esclusi = ["@example.net"]      # si copiano ma non si trovano; un indirizzo, o "@dominio"
+
+[[caselle]]
+indirizzo = "info@example.org"
+server = "imap.gmail.com"                # Gmail vuole una password per le app

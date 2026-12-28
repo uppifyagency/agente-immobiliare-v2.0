@@ -1,0 +1,1 @@
+{"chiave_pagina":{"fkRegione":"lom","idProvincia":"MI","idComune":"2334","idNazione":"IT","idContratto":"1","idCategoria":"1","__lang":"it"},"geography_lists":{"id":"2334","type":2,"label":"Milano","parents":[{"id":"MI","type":1,"label":"Milano"},{"id":"lom","type":0,"label":"Lombardia"},{"id":"IT","type":-1,"label":"Italia","center":null}]}}

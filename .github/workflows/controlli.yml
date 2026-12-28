@@ -1,0 +1,63 @@
+name: Controlli
+
+# Seconda rete. Quando parte, il ramo è già su GitHub: i dati si fermano prima, con l'hook pre-push (docs/contribuire.md).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controlli-${{ github.ref }}-${{ github.event.action == 'edited' && 'testo' || 'codice' }}
+  cancel-in-progress: true
+
+jobs:
+  dati:
+    name: Dati personali
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: File
+        run: python strumenti/controlla_dati.py
+      - name: Risposte dei portali uguali a quelle del generatore
+        run: python strumenti/genera_registrazioni.py --controlla
+      - name: Ogni commit della storia
+        run: python strumenti/controlla_dati.py --commit HEAD
+      - name: Titolo e testo della PR
+        if: github.event_name == 'pull_request'
+        run: python strumenti/controlla_dati.py --pr
+
+  test:
+    name: Test ${{ matrix.os }}
+    if: github.event.action != 'edited'  # cambiare il testo della PR non cambia il codice
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Librerie
+        run: python -m pip install -e ".[dev]"
+      # Il registro dice quale test fallisce e perché si salta, mai i valori: per i dettagli si rilancia sul proprio computer.
+      - name: Risposte dei portali, rigenerate su questo sistema
+        run: python strumenti/genera_registrazioni.py --controlla
+      - name: Test
+        run: python -m pytest -v -rs --tb=no --no-header --show-capture=no

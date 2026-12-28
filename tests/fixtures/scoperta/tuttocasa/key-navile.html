@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <title>TuttoCasa | Immobili</title>
+    </head>
+    <body>
+        <header>
+            <a href="/" class="logo" title="TuttoCasa"><img src="/assets/images/logo.png" alt="TuttoCasa" title="TuttoCasa"></a>
+            <ul>
+                <li><a href="/" title="Home">Home</a></li>
+                <li ><a href="/agenzie" title="Agenzie">Agenzie</a></li>
+            </ul>
+        </header>
+<section class="search-bar index list-search">
+    <form action="/index.php" method="get">
+        <input type="hidden" name="act" value="annunci"/>
+        <input type="hidden" name="agenzia" value="no"/>
+        <input type="text" id="location" name="key" minlength="3" pattern=".{3,}" value="navile" placeholder="Cerca per provincia, città o zona" required="required">
+        <select id="contratto" name="contratto"><option value="1" >Vendita</option><option value="2" >Affitto</option><option value="3" >Affitto vacanze</option></select>
+        <select id="tipologia" name="tipologia"><optgroup label="Residenziali"><option label="Appartamento" value="1" >Appartamento</option><option label="Attico" value="3" >Attico</option><option label="Casa indipendente" value="6" >Casa indipendente</option><option label="Villa" value="12" >Villa</option><option label="Garage/box/posto auto" value="22" >Garage/box/posto auto</option></optgroup><optgroup label="Uffici-Fondi commerciali"><option label="Ufficio" value="29" >Ufficio</option><option label="Negozio" value="36" >Negozio</option></optgroup><optgroup label="Attivita'"><option label="Bar" value="46" >Bar</option></optgroup><optgroup label="Terreni"><option label="Terreno edificabile" value="50" >Terreno edificabile</option></optgroup></select>
+        <input type="number"  name="prezzoda" placeholder="Prezzo da" title="Prezzo da">
+        <input type="number"  name="prezzoa" placeholder="Prezzo a" title="Prezzo a">
+        <input type="number"  name="mqda" placeholder="Superficie da" title="Superficie da">
+        <input type="number"  name="mqa" placeholder="Superficie a" title="Superficie a">
+        <input type="number"  name="vanida" placeholder="Vani da" title="Vani da">
+        <input type="number"  name="vania" placeholder="Vani a" title="Vani a">
+        <label>Solo <strong>Annunci di Privati</strong> <input type="checkbox" name="privati" value="1" ></label>
+        <button type="submit"><span><i class="fa fa-search"></i> Cerca</span></button>
+    </form>
+</section>
+<section class="text-center index">
+    <h2 class="main-title">Immobili <br/> <small>"navile"</small></h2>
+    <h3 class="text-left">Nessun annuncio trovato per questa ricerca</h3>
+</section>
+<section class="subscribe-wrapper index">
+    <p>Vuoi pubblicare anche tu un annuncio?</p>
+</section>
+        <footer>
+            <p class="text-center"><strong>Tuttocasa.it</strong></p>
+        </footer>
+        <script src="/assets/js/scripts.js"></script>
+        <script src="/assets/js/custom.js"></script>
+    </body>
+</html>

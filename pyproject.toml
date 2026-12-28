@@ -1,0 +1,29 @@
+[project]
+name = "agente-immobiliare"
+version = "0.6.0"
+description = "Agente immobiliare per le agenzie partner Delera: ricerca sui portali, CRM Delera, annunci, Tavolare, bot Telegram."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "pywinpty>=3.0,<4; sys_platform == 'win32'",
+    "psutil>=6,<8; sys_platform == 'win32'",
+    "openpyxl",   # foglio dei pignoramenti
+    "Pillow",     # copertine degli annunci e immagini dell'istantanea per la revisione degli annunci (revisione_modulo.py)
+    "pypdfium2>=5,<6",  # PDF dell'archivio e dei titoli del Tavolare; licenze in docs/licenze.md
+    "python-dateutil",  # eventi che si ripetono nei calendari (archivio)
+    "tzdata; sys_platform == 'win32'",  # fusi orari dei calendari: Windows non li ha (archivio)
+    "tomli; python_version < '3.11'",  # agenzia.toml su Python 3.10 (da 3.11 c'è tomllib)
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "cryptography"]  # cryptography: il certificato del server di posta finto, creato a ogni prova
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Il plugin gira dalla sua cartella (plugin/), non da un pacchetto installato: `pip install -e .` porta solo le
+# dipendenze. Senza questa riga setuptools si ferma su "Multiple top-level packages discovered in a flat-layout".
+[tool.setuptools]
+packages = []
