@@ -4,7 +4,7 @@ Gli annunci sono nell'HTML renderizzato lato server (SSR): ogni annuncio e' un
 <article class="item ..." data-element-id="ID">. Non esiste un'API JSON della lista
 visibile nell'HAR, quindi il client chiede la pagina di ricerca al trasporto e la analizza.
 
-Percorsi e filtri: vedi README.md e filtri/idealista.json. Tutti i filtri a casella e a soglia vanno nel
+Percorsi e filtri: vedi filtri/idealista.json. Tutti i filtri a casella e a soglia vanno nel
 segmento con-<token>,<token>/ che il modulo filtri costruisce in JavaScript; i token sono quelli letti dopo un clic.
 
 Il portale e' dietro DataDome: TRASPORTO = "chrome".

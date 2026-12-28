@@ -1465,7 +1465,7 @@
   "assenti": [
     {
       "chiave": "da_privato",
-      "evidenza": "Modulo form#filter-form di /vendita-case/<comune>-<provincia>/ e /affitto-case/<comune>-<provincia>/ (inventario-vendita.json, inventario-affitto.json, 03/11/2026): nessuna casella privato/agenzia; esiste solo l'ordinamento ?ordine=da-privati-asc (voce ordinamento)."
+      "evidenza": "Modulo form#filter-form di /vendita-case/<comune>-<provincia>/ e /affitto-case/<comune>-<provincia>/ (archivio delle prove, 03/11/2026): nessuna casella privato/agenzia; esiste solo l'ordinamento ?ordine=da-privati-asc (voce ordinamento)."
     },
     {
       "chiave": "pubblicato_da",

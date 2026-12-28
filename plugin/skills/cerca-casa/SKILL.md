@@ -112,13 +112,6 @@ Mai scrivere un dato che l'annuncio non dà. Un campo che manca è un dato assen
 
 La selezione è per l'agente. Al cliente la manda lui.
 
-## Cosa non fare
-
-- Mai entrare con un account dell'agenzia su un portale per cercare, e mai chiedere credenziali. Se il portale segna quell'account come automatico, l'agenzia perde il canale con cui pubblica.
-- Mai usare sui portali strumenti che pilotano il browser dal debug remoto (CDP), né altri strumenti del browser al posto di `cerca` e `dettagli`.
-- Mai aggirare un blocco o un CAPTCHA: niente servizi di risoluzione, niente cambi di rete, niente tentativi ripetuti.
-- Mai più di una ricerca per volta su un portale `chrome`.
-
 ## 10. Il file con tutte le case
 
 Ogni ricerca finisce anche in un Excel con tutte le case che `unisci` ha trovato, non solo quelle proposte: se il

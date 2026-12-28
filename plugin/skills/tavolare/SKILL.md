@@ -1,6 +1,6 @@
 ---
 name: tavolare
-description: Aggiorna dal Tavolare FVG il foglio Excel dei pignoramenti dell'ufficio tavolare dell'agenzia (nuove pratiche, stati cambiati, importi, indirizzi) e lo mette nella cartella Google Drive dell'agenzia. Usala anche per successioni, compravendite di cinque anni prima. Usala ogni settimana o quando qualcuno chiede "aggiorna i pignoramenti", "cosa c'è di nuovo al Tavolare", "il foglio dei pignoramenti", "ci sono pignoramenti nuovi?", "quando scade l'accesso al Tavolare?".
+description: Aggiorna dal Tavolare FVG il foglio Excel dei pignoramenti dell'ufficio tavolare dell'agenzia (nuove pratiche, stati cambiati, importi, indirizzi) e lo mette nella cartella Google Drive dell'agenzia. Usala anche per successioni e compravendite di cinque anni prima. Usala ogni settimana o quando qualcuno chiede "aggiorna i pignoramenti", "cosa c'è di nuovo al Tavolare", "il foglio dei pignoramenti", "ci sono pignoramenti nuovi?", "quando scade l'accesso al Tavolare?".
 ---
 
 # Tavolare: il foglio dei pignoramenti

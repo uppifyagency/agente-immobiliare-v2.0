@@ -30,10 +30,10 @@ Delera. [Bot Telegram](funzioni/bot-telegram.md#scrivere-a-un-cliente)
 
 ### Come aggiornare dalla 0.5.1
 
-Segui [Aggiornare](installazione.md#aggiornare). La tua configurazione resta com'è.
+Il repository è ripartito da una storia nuova: `git pull` non basta e il plugin si scarica di nuovo. Segui
+[Aggiornare dalla 0.5.1](installazione.md#dalla-051). La tua configurazione, i segreti e l'estensione di Chrome restano come sono.
 
-- Se usi il bot Telegram, aggiorna Claude Code almeno alla 2.1.295 (`claude update`), rilancia la configurazione guidata, premi **Invio** su tutto e riavvia il bot. Senza il bot non serve.
-- Su Mac fai una volta il punto 6 del [passo 1](installazione.md#1-installa-i-programmi).
+- Se usi il bot Telegram, la guida dice quando fermarlo e come farlo ripartire. Serve Claude Code 2.1.295 o più recente.
 - Da ora apri Claude Code dalla cartella `agente-immobiliare-v2.0` con `claude --plugin-dir plugin`, non più da `plugin/`.
 - Se vuoi l'archivio, rilancia la configurazione guidata e rispondi sì. Premi **Invio** su tutto il resto.
 

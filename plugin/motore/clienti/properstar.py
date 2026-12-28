@@ -433,7 +433,7 @@ def _applicato(chiave: str, v, filtri: dict, par: dict) -> bool:
 class Client:
     ORIGINE = "https://www.properstar.it"
     TRASPORTO = "chrome"  # Azure WAF
-    ALTRE_ORIGINI = (SEARCH_API,)  # la pagina la chiama da sola (mappa_area.md)
+    ALTRE_ORIGINI = (SEARCH_API,)  # la pagina la chiama da sola
     FILTRI = frozenset(SPEC) | {"tipologia"}
 
     def __init__(self, trasporto):
@@ -522,7 +522,7 @@ class Client:
         if not token:
             raise ErroreStruttura(f"POST /auth/token: HTTP {t.status}, nessun token")
         ring = anello(*rett)
-        # liste vuote come null, come nel corpo che la pagina manda (cattura_search_api.txt)
+        # liste vuote come null, come nel corpo che la pagina manda
         filtri = {k: (None if v == [] else v) for k, v in copy.deepcopy(applicati).items()}
         filtri["location"] = {**filtri.get("location", {}), "polygons": [ring], "excludedPolygons": [],
                               "polygon": ring, "viewport": ring}

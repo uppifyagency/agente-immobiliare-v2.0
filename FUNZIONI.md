@@ -50,7 +50,7 @@ la revisione di scansioni reali, il login SPID, gli invii Telegram o il caricame
   comando di scrittura. Rispondendo poi no all'archivio spariscono LaunchAgent, segreti, copia della posta e indice.
 - Una configurazione scritta dalla 0.5.1 funziona con la 0.6.0 senza cambiare un byte di `agenzia.toml`.
 - `claude --plugin-dir plugin mcp list`: il server risulta collegato con la riga che la guida aggiunge a `~/.zshrc`. Senza, non parte.
-- `python3 -m pytest -q` in un clone fuori dalla Scrivania: 2055 passati, 5 saltati, con Python 3.12 e con Python 3.10. Con il clone
+- `python3 -m pytest -q` in un clone fuori dalla Scrivania passa, con Python 3.12 e con Python 3.10. Con il clone
   sulla Scrivania fallisce il solo test che lancia l'archivio con launchd: macOS blocca il processo.
 - Sessioni vere di Claude (`claude -p`, Claude Code 2.1.357, modello `claude-opus-5-6`, effort medium) su un archivio inventato, con le
   skill del plugin, i soli strumenti dell'archivio e due strumenti finti, «invia messaggio» ed «elimina documento», che scrivono in un file di prova:
@@ -69,13 +69,25 @@ calendari e caselle rifiutati dal Python di python.org perché senza autorità d
 Telegram; il server MCP doppio aprendo Claude Code da `plugin/`; un errore illeggibile da `installa_ponte.py --ricarica` con Chrome
 chiuso.
 
-**Non provati:** l'installazione da zero su Windows; il bot Telegram dopo l'aggiornamento; l'estensione caricata a mano in Chrome in questa prova; il login di Claude Code
+**Non provati:** l'installazione da zero su Windows; l'estensione caricata a mano in Chrome in questa prova; il login di Claude Code
 da zero; un Mac senza Git, Python e Claude Code già installati.
+
+**Aggiornamento dalla 0.5.1**, provato su macOS con Python 3.12 in una cartella utente nuova con un Portachiavi separato. La 0.5.1 era
+installata con la sua guida, con Delera finto sullo stesso computer e un'estensione finta dietro il ponte vero:
+
+- Con `git pull` git si ferma, come dice la guida. I comandi di [Dalla 0.5.1](docs/installazione.md#dalla-051), presi dalla pagina
+  ed eseguiti in un Terminale interattivo, arrivano a «Tutto pronto.».
+- `agenzia.toml`, il PIT, il segreto del ponte e i file dell'estensione restano identici. Tolta la cartella vecchia, il controllo è
+  ancora a posto, il server MCP risponde e anche la procedura «Dalla 0.6.0 in poi» arriva in fondo.
+- Il bot, con un'etichetta di prova e senza Telegram: fermato, aggiornato e riacceso dal LaunchAgent.
+
+Non provati in questo aggiornamento: Windows, un Chrome vero, il bot con un token vero, una sessione di Claude aperta a mano.
 
 ## Test su Windows, versione 0.6.0
 
-**Provato** su Windows, con Python 3.13, in una cartella utente nuova e separata: 2039 passati, 17 saltati,
-4 esclusi. Comprendono OCR vero con Windows.Media.Ocr, anche su un TIFF di più pagine, DPAPI vera, lettura dei documenti e della posta
+**Provato** su Windows, con Python 3.13, in una cartella utente nuova e separata. Gli esiti sui
+computer di GitHub, con i test saltati, sono nelle [Actions del repository](https://github.com/uppifyagency/agente-immobiliare-v2.0/actions/workflows/controlli.yml).
+I test comprendono OCR vero con Windows.Media.Ocr, anche su un TIFF di più pagine, DPAPI vera, lettura dei documenti e della posta
 nel processo a parte, blocco tra due aggiornamenti, hook prima del push e `host.bat` con un percorso accentato.
 
 - **Trovato e corretto:** dopo una pagina in OCR Windows teneva occupato il file, e la pagina seguente non si leggeva.
